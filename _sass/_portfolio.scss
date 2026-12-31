@@ -61,7 +61,7 @@ nav.pf-map { float: none; display: flex; overflow-x: auto; gap: 8px; margin: 24p
     &::before { content: '→'; position: absolute; right: calc(100% + 7px); color: var(--c); } }
 }
 
-.pf-pets, .pf-kit { margin-top: 24px; padding-top: 32px; border-top: 1px solid var(--border);
+.pf-edu, .pf-pets, .pf-kit { margin-top: 24px; padding-top: 32px; border-top: 1px solid var(--border);
   h3 { margin: 24px 0 10px; font-size: 1rem; } }
 .pf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
 .pf-repo { --c: #9ca3af; display: flex; flex-direction: column; gap: 8px; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--c); border-radius: 12px; color: var(--text); text-decoration: none; transition: transform 0.2s;
@@ -129,3 +129,11 @@ nav.pf-map { float: none; display: flex; overflow-x: auto; gap: 8px; margin: 24p
 
 .pf-pets .pf-school { display: flex; align-items: center; gap: 10px; }
 .pf-pets .pf-rolelogo { width: 28px; height: 28px; margin: 0; border-radius: 6px; object-fit: cover; }
+.pf-edu { margin-bottom: 24px;
+  .pf-school { display: flex; align-items: center; gap: 10px; }
+  .pf-school .pf-rolelogo { width: 28px; height: 28px; }
+  h3 { margin: 16px 0 4px; }
+  p { margin: 0; font-size: 0.95rem; }
+  p span { color: var(--muted); font-size: 0.85rem; }
+  .pf-stats { margin-top: 20px; }
+}

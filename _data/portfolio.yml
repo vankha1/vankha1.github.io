@@ -58,6 +58,24 @@ journey:
         flow: [React, GraphQL BFF, RBAC, Services]
         tags: [ReactJS, TypeScript, GraphQL]
 
+  - id: thesis
+    short: KDTProperty Thesis
+    place: HCMUT
+    title: University
+    role: Computer Science Student
+    period: Sep 2021 – Sep 2025
+    color: "#f7b955"
+    logo: hcmut.png
+    story: Developed a real estate valuation management system as a Computer Science thesis, earning 9.2/10.
+    projects:
+      - name: KDTProperty
+        when: Thesis · 9.2/10
+        desc: A real estate valuation management system designed to make property valuations more efficient, accurate, and professional.
+        points:
+          - Built Docker images for the applications and published them to Docker Hub.
+          - Integrated an AI model to predict property prices using information about nearby properties.
+        tags: [Angular, ASP.NET, Microsoft SQL Server, TypeScript]
+
 pets:
   - group: Pinned
     repos: []
@@ -71,6 +89,9 @@ skills:
 
 # Icons used beside technology names in the Toolkit.
 logos:
+  Angular: { fa: "fa-brands fa-angular" }
+  ASP.NET: { fa: "fa-brands fa-microsoft" }
+  Microsoft SQL Server: { fa: "fa-solid fa-database" }
   Java: { fa: "fa-brands fa-java" }
   Spring Boot: { fa: "fa-solid fa-leaf" }
   Python: { fa: "fa-brands fa-python" }
@@ -109,6 +130,6 @@ education:
     - { src: Kha_graduate.jpg, width: 984, height: 652, show: 560, caption: "Graduation ceremony, Nov 2025", alt: "Receiving the degree on stage at the HCMUT graduation ceremony" }
   facts: 
     - { value: "3.6/4.0", label: "GPA, graduated Very Good" }
-    - { value: "9.2/10", label: "Thesis: EduRPA Platform" }
+    - { value: "9.2/10", label: "Thesis: KDTProperty" }
     - { value: "830/990", label: "TOEIC Listening & Reading" }
     - { value: "240/400", label: "TOEIC Speaking & Writing" }
