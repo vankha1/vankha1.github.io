@@ -8,7 +8,9 @@
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" />
-    <link rel="stylesheet" href="{{ site.baseurl }}/style.css" />
+    <link
+      rel="stylesheet"
+      href="{{ site.baseurl }}/style.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.11.6/viewer.min.css" />
@@ -25,7 +27,7 @@
   <body>
     {% include header.html %}
 
-    <div id="pdf-modal-overlay" class="pdf-modal-overlay" aria-hidden="true">
+    <div id="pdf-modal-overlay" class="pdf-modal-overlay" aria-hidden="true" hidden>
       <section class="pdf-modal" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
         <header class="pdf-modal-header">
           <h2 id="pdf-modal-title">CV / Resume</h2>
@@ -36,14 +38,14 @@
           <button type="button" class="pdf-modal-close" id="pdf-modal-close" aria-label="Close">×</button>
         </header>
         <div class="pdf-modal-body">
-          <iframe id="pdf-viewer-iframe" src="" title="CV PDF"></iframe>
+          <iframe id="pdf-viewer-iframe" src="" title="CV PDF" hidden></iframe>
           <div id="pdf-pages" class="pdf-pages" hidden></div>
         </div>
       </section>
     </div>
 
     {% assign fl = site.footer-links %}
-    <div id="social-modal-overlay" class="pdf-modal-overlay" aria-hidden="true">
+    <div id="social-modal-overlay" class="pdf-modal-overlay" aria-hidden="true" hidden>
       <section class="pdf-modal social-modal" role="dialog" aria-modal="true" aria-labelledby="social-modal-title">
         <header class="pdf-modal-header">
           <h2 id="social-modal-title">Connect with me</h2>

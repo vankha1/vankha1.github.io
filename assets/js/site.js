@@ -68,10 +68,12 @@
   }
   function closePdf() {
     overlay.classList.remove('is-open'); overlay.setAttribute('aria-hidden', 'true');
+    overlay.hidden = true;
     document.body.style.overflow = ''; iframe.src = ''; pages.innerHTML = ''; rendered = false;
   }
   if (overlay) {
     $('#pdf-review-btn').addEventListener('click', function () {
+      overlay.hidden = false;
       overlay.classList.add('is-open'); overlay.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
       if (useCanvas()) { iframe.hidden = true; pages.hidden = false; renderPdf(); }
       else { pages.hidden = true; iframe.hidden = false; iframe.src = cfg.pdf; }
@@ -87,7 +89,7 @@
   var sOverlay = $('#social-modal-overlay');
   if (sOverlay) {
     var qrBox = $('#qr-box'), qrLabel = $('#qr-label'), items = $$('.social-item', sOverlay);
-    var closeSocial = function () { sOverlay.classList.remove('is-open'); sOverlay.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; };
+    var closeSocial = function () { sOverlay.classList.remove('is-open'); sOverlay.setAttribute('aria-hidden', 'true'); sOverlay.hidden = true; document.body.style.overflow = ''; };
     var NS = 'http://www.w3.org/2000/svg';
     // Render QR as styled SVG: rounded dots, brand gradient, coloured finder eyes
     var brandQr = function (url, colors) {
@@ -124,6 +126,7 @@
       qrLabel.textContent = 'Scan to open ' + $('strong', item).textContent;
     };
     $('#social-btn').addEventListener('click', function () {
+      sOverlay.hidden = false;
       sOverlay.classList.add('is-open'); sOverlay.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
       if (items.length && !$('.is-selected', sOverlay)) showQr(items[0]);
     });
