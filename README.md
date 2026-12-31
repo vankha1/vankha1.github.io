@@ -27,13 +27,13 @@ Open the URL printed by Jekyll while the server is running. Stop it with `Ctrl+C
 
 ### 1. Create a post file
 
-Add a Markdown file in `_posts/`. Use the publication date and a lowercase, hyphen-separated slug:
+Add a Markdown file inside the folder for its category. Use the publication date and a lowercase, hyphen-separated slug:
 
 ```text
-_posts/YYYY-MM-DD-short-descriptive-title.md
+_posts/engineering-blogs/YYYY-MM-DD-short-descriptive-title.md
 ```
 
-For example: `_posts/2026-12-31-designing-reliable-retries.md`. Use a unique filename for each post.
+For example: `_posts/engineering-blogs/2026-12-31-designing-reliable-retries.md`. Use a unique filename for each post.
 
 ### 2. Add front matter and content
 
@@ -61,6 +61,18 @@ Available categories:
 - `opinion` — engineering opinions and reflections
 - `archives` — career milestones and older notes
 
+```text
+_posts/
+├── archives/
+├── coding-practice/
+├── engineering-blogs/
+├── opinion/
+├── system-design/
+└── legacy/
+```
+
+Use the same category in the folder path and the `categories` front matter. The folder keeps source files organized; the front matter controls which archive page lists the post. The old starter post is kept separately in `_posts/legacy/`.
+
 The date in the filename sets the post date. Start the body with `##` headings because the post layout displays the title as the page's main heading.
 
 ### 3. Preview and check
@@ -76,7 +88,7 @@ make check
 Commit and push the post to the branch configured for GitHub Pages (this repository currently uses `master`):
 
 ```sh
-git add _posts/YYYY-MM-DD-short-descriptive-title.md
+git add _posts/engineering-blogs/YYYY-MM-DD-short-descriptive-title.md
 git commit -m "Add post: Designing Reliable Retries"
 git push origin master
 ```
