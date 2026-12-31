@@ -2,11 +2,11 @@
 <header class="site-header">
   <div class="site-header__bar">
     <a class="brand" href="{{ site.baseurl }}/">
-      <img src="{{ site.avatar }}" class="avatar" alt="{{ site.name }}" />
-      <span><strong>{{ site.name }}</strong><small>{{ site.description }}</small></span>
+      <span class="brand-mark" aria-hidden="true">VK</span>
+      <span><strong>{{ site.name }}</strong><small>Engineering field notes</small></span>
     </a>
     <nav id="main-nav" class="main-nav" aria-label="Main navigation">
-      <a class="nav-top" href="{{ site.baseurl }}/#about" data-match="/"><i class="fa-solid fa-user"></i>About</a>
+      <a class="nav-top" href="{{ site.baseurl }}/about/" data-match="/about"><i class="fa-solid fa-user"></i>About</a>
       <a class="nav-top" href="{{ site.baseurl }}/portfolio/" data-match="/portfolio"><i class="fa-solid fa-briefcase"></i>Portfolio</a>
       {% for group in site.data.topics %}
       <div class="nav-group">

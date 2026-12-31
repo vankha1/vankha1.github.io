@@ -3,80 +3,116 @@ layout: default
 wide: true
 ---
 
-{% assign p = site.data.portfolio %}
-{% assign coverage = p.stats | where: "label", "test coverage on Java REST APIs" | first %}
-{% assign regression = p.stats | where: "label", "regression testing time" | first %}
-<div class="home-page" id="home">
-  <section class="home-hero" aria-labelledby="home-title">
-    <div class="home-hero__content">
-      <p class="home-eyebrow">Software Engineer · Backend &amp; AI Engineering</p>
-      <h1 id="home-title">I build reliable systems <span>and better ways to build them.</span></h1>
-      <p class="home-intro">I build backend APIs, event-driven services, and AI-assisted engineering workflows, with a focus on testing, operational reliability, and measurable outcomes.</p>
-      <div class="home-actions">
-        <a class="home-button home-button--primary" href="{{ site.baseurl }}/portfolio/">Explore my work <span aria-hidden="true">↗</span></a>
-        <a class="home-button" href="#about">A little about me</a>
+<div class="home-page home-journal" id="home">
+  <section class="journal-hero" aria-labelledby="journal-title">
+    <div class="journal-hero__copy">
+      <p class="journal-eyebrow">Systems · Delivery · Learning</p>
+      <h1 id="journal-title">Notes on building <span>reliable software.</span></h1>
+      <p class="journal-intro">Practical field notes on backend systems, engineering decisions, and AI workflows — with trade-offs and failure modes made explicit.</p>
+      <div class="journal-signature">
+        <span>Võ Văn Khả</span>
+        <span>Backend &amp; AI Engineering</span>
       </div>
-      <p class="home-caption">Backend engineering <span>·</span> Distributed systems <span>·</span> AI engineering</p>
     </div>
 
-    <aside class="home-profile" aria-label="Profile highlights">
-      <div class="home-profile__identity">
-        <img src="{{ site.avatar }}" alt="" />
-        <div><strong>{{ site.name }}</strong><small>Backend &amp; AI Engineering</small></div>
+    <aside class="journal-diagram" aria-label="Engineering principles">
+      <div class="journal-diagram__head">
+        <span class="journal-mono">A system, made clear</span>
+        <span class="journal-live"><i aria-hidden="true"></i> Reference flow</span>
       </div>
-      <p class="home-profile__focus"><span aria-hidden="true"></span> Focused on reliability and measurable outcomes</p>
-      <p class="home-profile__summary">From API design and integrations to testing, automation, and operational readiness.</p>
-      <div class="home-metrics">
-        {% if coverage %}<div class="home-metric"><strong>{{ coverage.value }}</strong><small>{{ coverage.label }}</small></div>{% endif %}
-        {% if regression %}<div class="home-metric"><strong>{{ regression.value }}</strong><small>{{ regression.label }}</small></div>{% endif %}
+      <div class="journal-flow">
+        <div class="journal-node"><strong>Interfaces</strong><small>clear contracts</small></div>
+        <span class="journal-connector" aria-hidden="true"></span>
+        <div class="journal-node"><strong>Domain</strong><small>explicit rules</small></div>
+        <span class="journal-connector" aria-hidden="true"></span>
+        <div class="journal-node"><strong>Operations</strong><small>measurable outcomes</small></div>
+      </div>
+      <div class="journal-diagram__foot journal-mono">
+        <span>Events / Data / Observability</span>
+        <span>01 — 03</span>
       </div>
     </aside>
   </section>
 
-  <section class="home-section" aria-labelledby="explore-title">
-    <div class="home-section__heading">
-      <div><span class="home-kicker">Explore</span><h2 id="explore-title">What I work on</h2></div>
-      <p>A few paths into my engineering notes, writing, and useful resources.</p>
+  <section class="journal-content" aria-labelledby="latest-notes-title">
+    <div class="journal-main">
+      <header class="journal-section-head">
+        <div>
+          <span class="journal-eyebrow">The notebook</span>
+          <h2 id="latest-notes-title">Latest notes</h2>
+        </div>
+        <span class="journal-mono">Recent writing</span>
+      </header>
+
+      <div class="journal-feed">
+        {% assign article_number = 0 %}
+        {% for post in site.posts %}
+          {% unless post.categories contains "interview" %}
+            {% if article_number < 6 %}
+              {% assign post_category = post.categories | first %}
+              {% assign category_label = post_category | replace: "-", " " %}
+              {% for group in site.data.topics %}
+                {% for item in group.items %}
+                  {% if item.category == post_category %}
+                    {% assign category_label = item.title %}
+                  {% endif %}
+                {% endfor %}
+              {% endfor %}
+              <a class="journal-entry" href="{{ site.baseurl }}{{ post.url }}">
+                <time class="journal-mono" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+                <span class="journal-entry__copy">
+                  <span class="journal-category">{{ category_label }}</span>
+                  <strong>{{ post.title }}</strong>
+                  <small>{{ post.excerpt | strip_html | strip_newlines | truncate: 150 }}</small>
+                </span>
+                <span class="journal-entry__arrow" aria-hidden="true">↗</span>
+              </a>
+              {% assign article_number = article_number | plus: 1 %}
+            {% endif %}
+          {% endunless %}
+        {% endfor %}
+        {% if article_number == 0 %}
+        <p class="journal-empty">New field notes are on the way.</p>
+        {% endif %}
+      </div>
     </div>
-    <div class="home-topics">
-      {% for group in site.data.topics %}
-      {% assign group_id = group.name | downcase %}
-      <article class="home-topic home-topic--{{ group_id }}" id="{{ group_id }}">
-        <i class="home-topic__icon {{ group.icon }}" aria-hidden="true"></i>
-        <h3>{{ group.name }}</h3>
-        {% case group.name %}
-          {% when "Engineering" %}<p>Architecture, backend systems, and practical coding lessons.</p>
-          {% when "Writing" %}<p>Ideas and reflections from building and improving software.</p>
-          {% else %}<p>Quick access to my background, work, and public profiles.</p>
-        {% endcase %}
-        <div class="home-topic__links">
+
+    <aside class="journal-aside" aria-label="Browse writing">
+      <section class="journal-topics">
+        <header class="journal-section-head">
+          <div>
+            <span class="journal-eyebrow">Index</span>
+            <h2>Browse topics</h2>
+          </div>
+        </header>
+        {% for group in site.data.topics %}
           {% for item in group.items %}
             {% if item.category %}
-            <a href="{{ site.baseurl }}/categories/{{ item.category }}/">
-            {% elsif item.external %}
-            <a href="{{ item.url }}" target="_blank" rel="noopener">
-            {% else %}
-            <a href="{{ site.baseurl }}{{ item.url }}">
+              {% assign topic_count = site.posts | where: "categories", item.category | size %}
+              <a class="journal-topic" href="{{ site.baseurl }}/categories/{{ item.category }}/">
+                <span><i class="{{ item.icon }}" aria-hidden="true"></i>{{ item.title }}</span>
+                <small>{% if item.category == "interview" %}<i class="fa-solid fa-lock" aria-label="Password required"></i> {% endif %}{{ topic_count }}</small>
+              </a>
             {% endif %}
-              <span>{{ item.title }}</span>
-              {% if item.category %}
-              <small>{{ site.posts | where: "categories", item.category | size }}</small>
-              {% else %}
-              <small>{{ item.label }}</small>
-              {% endif %}
-            </a>
           {% endfor %}
+        {% endfor %}
+      </section>
+
+      {% assign interview_count = site.posts | where: "categories", "interview" | size %}
+      <section class="journal-interview" aria-labelledby="interview-library-title">
+        <div class="journal-interview__preview" aria-hidden="true">
+          <span class="journal-mono">Interview / {{ interview_count }} study notes</span>
+          <div class="journal-skeleton"></div>
+          <div class="journal-skeleton"></div>
+          <div class="journal-skeleton journal-skeleton--short"></div>
         </div>
-      </article>
-      {% endfor %}
-    </div>
-  </section>
-
-  {% include about-me.html %}
-
-  <section class="home-contact" id="contact">
-    <div><span class="home-kicker">Get in touch</span><h2>Have a good problem to solve?</h2>
-      <p>Let’s talk about backend engineering, systems, or engineering automation.</p></div>
-    <a class="home-button home-button--primary" href="mailto:{{ p.email }}">Contact me <span aria-hidden="true">↗</span></a>
+        <div class="journal-interview__cover">
+          <i class="fa-solid fa-lock" aria-hidden="true"></i>
+          <h3 id="interview-library-title">Interview library</h3>
+          <p>Password-gated study notes and interview prep.</p>
+          <a href="{{ site.baseurl }}/categories/interview/">Open library <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </aside>
   </section>
 </div>
