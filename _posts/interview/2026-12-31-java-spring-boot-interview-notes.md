@@ -13,21 +13,17 @@ Gộp từ ba file ghi chú: Java Interview Notes (buổi học 12/11/2026), T�
 
 ### A1. Varargs
 
+```java
 static int sum(int... numbers) {
-
-int total = 0;
-
-for (int n : numbers) total += n;
-
-return total;
-
+    int total = 0;
+    for (int n : numbers) total += n;
+    return total;
 }
 
 sum();                    // numbers là mảng rỗng, KHÔNG phải null
-
 sum(1, 2, 3);
-
 sum(new int[]{1, 2, 3});  // truyền mảng trực tiếp cũng được
+```
 
 - Type... name cho phép nhận 0 hoặc nhiều đối số cùng kiểu; thực chất là cú pháp tiện lợi cho tham số kiểu mảng.
 
@@ -97,13 +93,12 @@ sum(new int[]{1, 2, 3});  // truyền mảng trực tiếp cũng được
 
 Cách nhớ: Predicate = kiểm tra, Function = biến đổi, Consumer = tiêu thụ, Supplier = cung cấp.
 
+```java
 names.stream()
-
-.filter(s -> !s.isEmpty())       // Predicate
-
-.map(String::toUpperCase)        // Function
-
-.forEach(System.out::println);   // Consumer
+    .filter(s -> !s.isEmpty())       // Predicate
+    .map(String::toUpperCase)        // Function
+    .forEach(System.out::println);   // Consumer
+```
 
 #### Stream
 
@@ -150,15 +145,13 @@ names.stream()
 
 #### Exception chaining
 
+```java
 try {
-
-repository.save(order);
-
+    repository.save(order);
 } catch (SQLException e) {
-
-throw new OrderPersistenceException("Failed to save order " + order.getId(), e); // e là cause
-
+    throw new OrderPersistenceException("Failed to save order " + order.getId(), e); // e là cause
 }
+```
 
 - Khi dịch exception giữa các tầng, luôn truyền exception gốc làm cause để giữ root cause và stack trace gốc (thấy ở phần Caused by: trong log).
 
@@ -262,21 +255,16 @@ Cách của Spring Boot: Tomcat (hoặc Jetty/Undertow) được đóng gói bê
 
 Một file JAR chứa tất cả: class đã biên dịch của code bạn, class của mọi thư viện phụ thuộc, và server nhúng.
 
+```text
 app.jar
-
 ├── META-INF/MANIFEST.MF                  (trỏ tới JarLauncher)
-
 ├── org/springframework/boot/loader/...   (JarLauncher)
-
 ├── BOOT-INF/classes/                     (code của bạn)
-
 └── BOOT-INF/lib/                         (các JAR phụ thuộc, lồng bên trong)
-
 ├── spring-core.jar
-
 ├── tomcat-embed-core.jar
-
 └── ...
+```
 
 #### C1.3 Vì sao cần JarLauncher?
 
@@ -298,27 +286,24 @@ Embedded server giúp app độc lập và nhất quán giữa các môi trườ
 
 Java thuần: object tự tạo collaborator của mình, nên bị gắn chặt vào implementation cụ thể, khó test và khó thay thế.
 
+```java
 public class OrderService {
-
-private PaymentGateway gateway = new PaymentGateway(); // tự tạo
-
+    private PaymentGateway gateway = new PaymentGateway(); // tự tạo
 }
+```
 
 Với IoC: một container bên ngoài tạo object và đưa dependency vào. Object chỉ khai báo mình cần gì.
 
+```java
 @Service
-
 public class OrderService {
+    private final PaymentGateway gateway;
 
-private final PaymentGateway gateway;
-
-public OrderService(PaymentGateway gateway) { // container tự truyền vào
-
-this.gateway = gateway;
-
+    public OrderService(PaymentGateway gateway) { // container tự truyền vào
+        this.gateway = gateway;
+    }
 }
-
-}
+```
 
 #### C2.2 IoC và DI khác nhau thế nào?
 
@@ -359,117 +344,93 @@ Vấn đề 4 – phụ thuộc vào Spring. Class gắn chặt với @Autowired
 
 So sánh test: field injection cần Spring/reflection; constructor injection chỉ là Java thuần:
 
+```java
 // Constructor injection - test không cần Spring
-
 class OrderServiceTest {
-
-@Test
-
-void pay() {
-
-PaymentGateway mock = Mockito.mock(PaymentGateway.class);
-
-OrderService service = new OrderService(mock);
-
-service.pay(order);
-
-Mockito.verify(mock).charge(order.getAmount());
-
+    @Test
+    void pay() {
+        PaymentGateway mock = Mockito.mock(PaymentGateway.class);
+        OrderService service = new OrderService(mock);
+        service.pay(order);
+        Mockito.verify(mock).charge(order.getAmount());
+    }
 }
-
-}
+```
 
 Ba kiểu inject (Spring 4.3+: chỉ có 1 constructor thì không cần @Autowired):
 
-@Service class A {                       // Constructor: khuyến nghị
-
-private final Dep dep;
-
-public A(Dep dep) { this.dep = dep; }
-
+```java
+@Service
+class A { // Constructor: khuyến nghị
+    private final Dep dep;
+    public A(Dep dep) { this.dep = dep; }
 }
 
-@Service class B {                       // Setter: dependency tùy chọn
-
-private Dep dep;
-
-@Autowired(required = false)
-
-public void setDep(Dep dep) { this.dep = dep; }
-
+@Service
+class B { // Setter: dependency tùy chọn
+    private Dep dep;
+    @Autowired(required = false)
+    public void setDep(Dep dep) { this.dep = dep; }
 }
 
-@Service class C {                       // Field: nên tránh
-
-@Autowired private Dep dep;
-
+@Service
+class C { // Field: nên tránh
+    @Autowired private Dep dep;
 }
+```
 
 GHI CHÚ – PHẦN GIẢI THÍCH LẠI: BeanFactory vs ApplicationContext bằng code
 
 Lazy vs Eager. Bean có log trong constructor để thấy khi nào nó được tạo:
 
+```java
 @Component
-
 public class MyBean {
-
-public MyBean() { System.out.println(">>> MyBean được tạo!"); }
-
+    public MyBean() {
+        System.out.println(">>> MyBean được tạo!");
+    }
 }
+```
 
+```java
 // ApplicationContext (eager): tạo ngay lúc khởi động
-
 ApplicationContext ctx = new AnnotationConfigApplicationContext(AppConfig.class);
-
 System.out.println("Context đã khởi động xong");
-
 // Output: ">>> MyBean được tạo!"  rồi  "Context đã khởi động xong"
-
 // BeanFactory (lazy): chỉ tạo khi gọi getBean()
-
 DefaultListableBeanFactory factory = new DefaultListableBeanFactory();
-
 new AnnotatedBeanDefinitionReader(factory).register(MyBean.class);
-
 System.out.println("Factory đã sẵn sàng");
-
 MyBean bean = factory.getBean(MyBean.class);   // lúc này mới tạo
-
 // Output: "Factory đã sẵn sàng"  rồi  ">>> MyBean được tạo!"
+```
 
 Vì sao eager là fail fast. Thiếu bean PaymentGateway thì ApplicationContext crash ngay lúc start (NoSuchBeanDefinitionException); BeanFactory lazy chỉ nổ khi có request đầu tiên cần OrderService, thường là trên production. Muốn lazy cho từng bean: dùng @Lazy.
 
 Event publishing (ApplicationContext có, BeanFactory không): hai class giao tiếp mà không phụ thuộc trực tiếp.
 
+```java
 @Service
-
 public class OrderService {
+    private final ApplicationEventPublisher publisher;
 
-private final ApplicationEventPublisher publisher;
+    public OrderService(ApplicationEventPublisher publisher) {
+        this.publisher = publisher;
+    }
 
-public OrderService(ApplicationEventPublisher publisher) { this.publisher = publisher; }
-
-public void createOrder() {
-
-publisher.publishEvent(new OrderCreatedEvent(1L));
-
-}
-
+    public void createOrder() {
+        publisher.publishEvent(new OrderCreatedEvent(1L));
+    }
 }
 
 @Component
-
 public class EmailListener {
-
-@EventListener
-
-public void onOrderCreated(OrderCreatedEvent e) {
-
-System.out.println("Gửi email cho order " + e.getOrderId());
-
+    @EventListener
+    public void onOrderCreated(OrderCreatedEvent e) {
+        System.out.println("Gửi email cho order " + e.getOrderId());
+    }
 }
-
-}
+```
 
 BeanPostProcessor tự đăng ký: với ApplicationContext, class implement BeanPostProcessor tự động được áp dụng cho mọi bean. Với BeanFactory thuần phải tự gọi factory.addBeanPostProcessor(...).
 
@@ -485,29 +446,24 @@ BeanPostProcessor tự đăng ký: với ApplicationContext, class implement Bea
 
 Inject prototype vào singleton thì prototype chỉ được resolve một lần, lúc singleton được tạo. Bạn giữ mãi cùng một instance, không phải instance mới mỗi lần dùng.
 
-@Component @Scope("prototype")
-
+```java
+@Component
+@Scope("prototype")
 public class ShoppingCart {
-
-private final List<String> items = new ArrayList<>();
-
-public void add(String item) { items.add(item); }
-
+    private final List<String> items = new ArrayList<>();
+    public void add(String item) { items.add(item); }
 }
 
-@Service  // singleton
-
+@Service // singleton
 public class OrderService {
+    private final ShoppingCart cart;
 
-private final ShoppingCart cart;
-
-public OrderService(ShoppingCart cart) { this.cart = cart; } // inject đúng 1 lần
-
-public void addItem(String item) { cart.add(item); }
-
+    public OrderService(ShoppingCart cart) { this.cart = cart; } // inject đúng 1 lần
+    public void addItem(String item) { cart.add(item); }
 }
 
 // addItem("A"); addItem("B"); -> cùng một giỏ hàng [A, B]
+```
 
 Trong web app đây là bug nguy hiểm: dữ liệu user này lẫn sang user khác, thêm cả vấn đề thread-safety.
 
@@ -515,37 +471,31 @@ Trong web app đây là bug nguy hiểm: dữ liệu user này lẫn sang user k
 
 ##### Cách 1: ObjectProvider<T> (khuyến nghị)
 
+```java
 @Service
-
 public class OrderService {
+    private final ObjectProvider<ShoppingCart> cartProvider;
 
-private final ObjectProvider<ShoppingCart> cartProvider;
+    public OrderService(ObjectProvider<ShoppingCart> cartProvider) {
+        this.cartProvider = cartProvider;
+    }
 
-public OrderService(ObjectProvider<ShoppingCart> cartProvider) {
-
-this.cartProvider = cartProvider;
-
+    public void addItem(String item) {
+        ShoppingCart cart = cartProvider.getObject(); // mỗi lần = instance mới
+        cart.add(item);
+    }
 }
-
-public void addItem(String item) {
-
-ShoppingCart cart = cartProvider.getObject(); // mỗi lần = instance mới
-
-cart.add(item);
-
-}
-
-}
+```
 
 Provider<T> của JSR-330 hoạt động tương tự nhưng method là .get(). ObjectProvider tiện hơn vì có getIfAvailable(), getIfUnique(), stream().
 
 ##### Cách 2: Scoped proxy
 
+```java
 @Component
-
 @Scope(value = "prototype", proxyMode = ScopedProxyMode.TARGET_CLASS)
-
 public class ShoppingCart { ... }
+```
 
 Spring inject một proxy (CGLIB). Mỗi lời gọi method proxy lấy instance prototype mới từ container. Lưu ý: cart.add("A") rồi cart.getItems() thao tác trên hai instance khác nhau, nên chỉ hợp với bean stateless hoặc mỗi lời gọi độc lập. Class không được final. Scoped proxy phổ biến hơn với scope request/session.
 
@@ -581,33 +531,45 @@ Singleton chỉ được wire một lần lúc khởi tạo, nên inject prototy
 
 #### C4.2 Code chứng minh thứ tự
 
+```java
 @Component
-
 public class DemoBean implements BeanNameAware, ApplicationContextAware,
+        InitializingBean, DisposableBean {
 
-InitializingBean, DisposableBean {
+    public DemoBean() { System.out.println("1. Constructor"); }
 
-public DemoBean() { System.out.println("1. Constructor"); }
+    @Autowired
+    public void setDep(Dependency dep) {
+        System.out.println("2. Populate properties");
+    }
 
-@Autowired
+    public void setBeanName(String name) {
+        System.out.println("3a. BeanNameAware: " + name);
+    }
 
-public void setDep(Dependency dep) { System.out.println("2. Populate properties"); }
+    public void setApplicationContext(ApplicationContext c) {
+        System.out.println("3b. ApplicationContextAware");
+    }
 
-public void setBeanName(String name) { System.out.println("3a. BeanNameAware: " + name); }
+    @PostConstruct
+    void postConstruct() { System.out.println("5a. @PostConstruct"); }
 
-public void setApplicationContext(ApplicationContext c) { System.out.println("3b. ApplicationContextAware"); }
+    public void afterPropertiesSet() {
+        System.out.println("5b. afterPropertiesSet()");
+    }
 
-@PostConstruct void postConstruct() { System.out.println("5a. @PostConstruct"); }
+    public void customInit() {
+        System.out.println("5c. init-method");
+    } // @Bean(initMethod=...)
 
-public void afterPropertiesSet()    { System.out.println("5b. afterPropertiesSet()"); }
+    @PreDestroy
+    void preDestroy() { System.out.println("7a. @PreDestroy"); }
 
-public void customInit()            { System.out.println("5c. init-method"); } // @Bean(initMethod=...)
-
-@PreDestroy void preDestroy()       { System.out.println("7a. @PreDestroy"); }
-
-public void destroy()               { System.out.println("7b. DisposableBean.destroy()"); }
-
+    public void destroy() {
+        System.out.println("7b. DisposableBean.destroy()");
+    }
 }
+```
 
 #### C4.3 BeanPostProcessor – điểm mở rộng cốt lõi
 
@@ -646,45 +608,35 @@ Bước 1: tuyển người (chưa có đồ nghề) = constructor. Bước 2: p
 
 Phần quan trọng nhất chỉ gồm 4 bước:
 
+```java
 @Component
-
 public class MyService {
+    private final Repo repo;
 
-private final Repo repo;
+    public MyService(Repo repo) { // 1. tạo + nhận dependency
+        this.repo = repo;
+    }
 
-public MyService(Repo repo) {              // 1. tạo + nhận dependency
-
-this.repo = repo;
-
+    @PostConstruct void init() { } // 2. chuẩn bị (dependency đã đủ)
+    public void work() { } // 3. làm việc
+    @PreDestroy void cleanup() { } // 4. dọn dẹp khi app tắt
 }
-
-@PostConstruct void init()    { }          // 2. chuẩn bị (dependency đã đủ)
-
-public void work()            { }          // 3. làm việc
-
-@PreDestroy   void cleanup()  { }          // 4. dọn dẹp khi app tắt
-
-}
+```
 
 BeanPostProcessor hiểu đơn giản: một “trạm kiểm tra” mà mọi bean đều phải đi qua, có thể sửa hoặc thay bean bằng một bản bọc bên ngoài (proxy).
 
 Ví dụ @Transactional: bạn viết pay() không hề có code mở transaction. Ở bước 6, BPP thấy @Transactional nên bọc PaymentService trong proxy. Ai inject PaymentService thực ra nhận cái vỏ bọc:
 
+```text
 Người khác gọi pay()
-
 |
-
 [Proxy bọc ngoài]
-
 1. Mở transaction
-
 2. Gọi pay() thật   <- code của bạn
-
 3. Thành công thì commit, lỗi thì rollback
-
 |
-
 PaymentService thật
+```
 
 Đó là toàn bộ “phép màu” của @Transactional, @Async và AOP.
 
@@ -696,29 +648,28 @@ Singleton: container cất bean vào một “cái kho” (một Map bên trong)
 
 Prototype: container tạo xong đưa luôn cho bạn, không cất vào kho:
 
+```java
 ProtoBean a = provider.getObject();  // container tạo mới, đưa cho bạn
-
 ProtoBean b = provider.getObject();  // tạo thêm cái nữa, đưa cho bạn
+```
 
+```text
 Kho của container: (không có ProtoBean nào)
-
 Trong tay bạn:     a -> [ProtoBean #1],  b -> [ProtoBean #2]
+```
 
 Container không nhớ đã tạo bao nhiêu cái hay chúng đang ở đâu (có thể còn dùng, đã bỏ, hoặc đã bị Java dọn rác), nên khi app tắt không có danh sách để gọi @PreDestroy. Chạy thử: in ra “init” hai lần, không có “destroy”.
 
 Hậu quả: nếu prototype mở tài nguyên thì không ai đóng hộ, bạn phải tự đóng:
 
+```java
 FileWriterBean bean = provider.getObject();
-
 try {
-
-bean.write("hello");
-
+    bean.write("hello");
 } finally {
-
-bean.close();   // tự gọi, vì container sẽ không gọi
-
+    bean.close(); // tự gọi, vì container sẽ không gọi
 }
+```
 
 Câu nhớ nhanh: “Container chỉ dọn những gì nó còn giữ.”
 
@@ -728,21 +679,17 @@ Câu nhớ nhanh: “Container chỉ dọn những gì nó còn giữ.”
 
 A cần B, B lại cần A. Để tạo A cần B hoàn chỉnh, để tạo B cần A hoàn chỉnh, nên không ai tạo được trước (gà và trứng).
 
+```java
 @Service
-
 public class OrderService {
-
-public OrderService(InventoryService inventoryService) { }
-
+    public OrderService(InventoryService inventoryService) { }
 }
 
 @Service
-
 public class InventoryService {
-
-public InventoryService(OrderService orderService) { }  // vòng tròn!
-
+    public InventoryService(OrderService orderService) { } // vòng tròn!
 }
+```
 
 #### C5.2 Constructor injection: không giải được
 
@@ -772,15 +719,27 @@ Lưu ý: từ Spring Boot 2.6, circular reference bị cấm mặc định kể 
 
 ##### Cách 1 (tốt nhất): tách phần chung ra bean thứ ba
 
+```text
 Trước:  Order <-> Inventory
-
 Sau:    Order -> StockChecker <- Inventory
+```
 
-@Service public class StockChecker { public boolean isAvailable(Long productId) { ... } }
+```java
+@Service
+public class StockChecker {
+    public boolean isAvailable(Long productId) { ... }
+}
 
-@Service public class OrderService     { public OrderService(StockChecker s) { ... } }
+@Service
+public class OrderService {
+    public OrderService(StockChecker s) { ... }
+}
 
-@Service public class InventoryService { public InventoryService(StockChecker s) { ... } }
+@Service
+public class InventoryService {
+    public InventoryService(StockChecker s) { ... }
+}
+```
 
 ##### Cách 2: dùng event để bỏ một chiều phụ thuộc
 
@@ -790,13 +749,12 @@ InventoryService phát StockReducedEvent qua ApplicationEventPublisher thay vì 
 
 ##### Cách 4 (lối thoát cuối cùng): @Lazy
 
+```java
 @Service
-
 public class OrderService {
-
-public OrderService(@Lazy InventoryService inventoryService) { ... }
-
+    public OrderService(@Lazy InventoryService inventoryService) { ... }
 }
+```
 
 Spring đưa vào một proxy rỗng; khi gọi method đầu tiên proxy mới lấy bean thật, nên vòng bị phá. Chỉ dùng khi không thể refactor vì nó che giấu vấn đề thiết kế.
 
