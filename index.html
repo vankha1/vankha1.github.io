@@ -40,26 +40,4 @@ layout: default
 </div>
 {% endfor %}
 
-<section class="about-section" id="about">
-  <h2 class="section-title">About me</h2>
-  <p class="about-lead">{{ p.summary }}</p>
-  <div class="about-grid">
-    <section class="about-card">
-      <h3>What I work on</h3>
-      <ul>
-        {% for item in p.journey %}
-        <li><strong>{{ item.title }}</strong> — {{ item.story }}</li>
-        {% endfor %}
-      </ul>
-    </section>
-    <section class="about-card">
-      <h3>Education</h3>
-      <p><strong>{{ p.education.degree }}</strong><br />{{ p.education.school }} · {{ p.education.period }}</p>
-      <ul>
-        {% for fact in p.education.facts %}
-        <li><strong>{{ fact.value }}</strong> — {{ fact.label }}</li>
-        {% endfor %}
-      </ul>
-    </section>
-  </div>
-</section>
+{% include about-me.html %}
