@@ -20,7 +20,9 @@ layout: default
 <h3 class="group-title"><i class="{{ group.icon }}" aria-hidden="true"></i> {{ group.name }}</h3>
 <div class="hero-cards">
   {% for item in group.items %}
-  {% if item.external %}
+  {% if item.category %}
+  <a class="hero-card" href="{{ site.baseurl }}/categories/{{ item.category }}/">
+  {% elsif item.external %}
   <a class="hero-card" href="{{ item.url }}" target="_blank" rel="noopener">
   {% else %}
   <a class="hero-card" href="{{ site.baseurl }}{{ item.url }}">
@@ -28,7 +30,11 @@ layout: default
     <i class="{{ item.icon }}" aria-hidden="true"></i>
     <strong>{{ item.title }}{% if item.external %} <span class="ext-arrow">↗</span>{% endif %}</strong>
     <small>{{ item.desc }}</small>
+    {% if item.category %}
+    <span class="count">{{ site.posts | where: "categories", item.category | size }} {{ item.unit }}</span>
+    {% else %}
     <span class="count">{{ item.label }}</span>
+    {% endif %}
   </a>
   {% endfor %}
 </div>

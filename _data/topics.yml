@@ -2,40 +2,35 @@
 - name: Engineering
   icon: fa-solid fa-laptop-code
   items:
-    - title: AI Engineering
-      icon: fa-solid fa-robot
-      url: /portfolio/#ai
-      match: /portfolio
-      desc: AI workflows for vulnerability fixes and regression testing
-      label: Featured work
-    - title: Contact Center Systems
-      icon: fa-solid fa-headset
-      url: /portfolio/#contactcenter
-      match: /portfolio
-      desc: Backend services and integrations for banking contact centers
-      label: Featured work
-    - title: Engineering Toolkit
-      icon: fa-solid fa-screwdriver-wrench
-      url: /portfolio/#toolkit
-      match: /portfolio
-      desc: Languages, frameworks, infrastructure, and AI engineering
-      label: Skills
+    - title: System Design
+      icon: fa-solid fa-diagram-project
+      category: system-design
+      desc: Architecture decisions, reliability, and trade-offs
+      unit: articles
+    - title: Engineering Blogs
+      icon: fa-solid fa-newspaper
+      category: engineering-blogs
+      desc: Notes on backend engineering and AI workflows
+      unit: articles
+    - title: Coding Practice
+      icon: fa-solid fa-code
+      category: coding-practice
+      desc: Problem-solving approaches and practice notes
+      unit: articles
 
 - name: Writing
   icon: fa-solid fa-pen-nib
   items:
-    - title: About Me
-      icon: fa-solid fa-user
-      url: /#about
-      match: /
-      desc: Professional background and education
-      label: Profile
-    - title: Career Journey
-      icon: fa-solid fa-route
-      url: /portfolio/#ai
-      match: /portfolio
-      desc: Projects and experience across engineering
-      label: Experience
+    - title: Opinion
+      icon: fa-solid fa-lightbulb
+      category: opinion
+      desc: Thoughts on engineering and building software
+      unit: articles
+    - title: Archives
+      icon: fa-solid fa-archive
+      category: archives
+      desc: Career milestones and older notes
+      unit: articles
 
 - name: Resources
   icon: fa-solid fa-book-open
@@ -45,6 +40,12 @@
       url: /images/Resume_Vo_Van_Kha.pdf
       desc: View or download my resume
       label: PDF
+    - title: Portfolio
+      icon: fa-solid fa-briefcase
+      url: /portfolio/
+      match: /portfolio
+      desc: Work experience, projects, and toolkit
+      label: Projects
     - title: GitHub
       icon: fa-brands fa-github
       url: https://github.com/vankha1

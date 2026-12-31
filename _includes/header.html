@@ -20,12 +20,16 @@
       <div class="nav-menu" role="menu">
         <span class="nav-menu__title">{{ group.name }}</span>
         {% for item in group.items %}
-          {% if item.external %}
+          {% if item.category %}
+          <a role="menuitem" href="{{ site.baseurl }}/categories/{{ item.category }}/" data-match="/categories/{{ item.category }}">
+            <i class="{{ item.icon }}"></i><span>{{ item.title }}<small>{{ item.desc }}</small></span>
+          </a>
+          {% elsif item.external %}
           <a role="menuitem" class="ext" href="{{ item.url }}" target="_blank" rel="noopener">
             <i class="{{ item.icon }}"></i><span>{{ item.title }} <em class="ext-arrow">↗</em><small>{{ item.desc }}</small></span>
           </a>
           {% else %}
-          <a role="menuitem" href="{{ site.baseurl }}{{ item.url }}" data-match="{{ item.match }}">
+          <a role="menuitem" href="{{ site.baseurl }}{{ item.url }}"{% if item.match %} data-match="{{ item.match }}"{% endif %}>
             <i class="{{ item.icon }}"></i><span>{{ item.title }}<small>{{ item.desc }}</small></span>
           </a>
           {% endif %}
