@@ -133,28 +133,30 @@ permalink: /portfolio/
       </div>
     </section>
     {% endfor %}
-  </div>
 
-  {% assign e = p.education %}
-  <section class="pf-edu" id="education">
-    <p class="pf-kicker">Foundations</p>
-    <h2>Education</h2>
-    <h3 class="pf-school">
-      <img
-        class="pf-rolelogo"
-        src="{{ site.baseurl }}/images/projects/hcmut.png"
-        alt=""
-        width="28"
-        height="28" />{{ e.school }}
-    </h3>
-    <p>{{ e.degree }}<br /><span>{{ e.period }}</span></p>
-    <ul class="pf-stats">
-      {% for f in e.facts %}
-      <li><strong>{{ f.value }}</strong><span>{{ f.label | escape }}</span></li>
-      {% endfor %}
-    </ul>
-    {% for ph in e.photos %}{% include print.html photo=ph %}{% endfor %}
-  </section>
+    {% assign e = p.education %}
+    <section class="pf-stop pf-education-stop" id="education" style="--c: #f7b955">
+      <div class="pf-marker" aria-hidden="true">{{ p.journey.size | plus: 1 }}</div>
+      <header>
+        <p class="pf-period">{{ e.period }}</p>
+        <h2>University</h2>
+        <p class="pf-role">
+          <img
+            class="pf-rolelogo"
+            src="{{ site.baseurl }}/images/projects/hcmut.png"
+            alt=""
+            width="22"
+            height="22" />HCMUT · {{ e.degree }}
+        </p>
+      </header>
+      <ul class="pf-stats">
+        {% for f in e.facts %}
+        <li><strong>{{ f.value }}</strong><span>{{ f.label | escape }}</span></li>
+        {% endfor %}
+      </ul>
+      {% for ph in e.photos %}{% include print.html photo=ph %}{% endfor %}
+    </section>
+  </div>
 
   <section class="pf-pets" id="pets">
     <p class="pf-kicker">Side quests</p>
