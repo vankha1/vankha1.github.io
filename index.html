@@ -10,42 +10,50 @@ layout: default
   <p class="hero__sub">{{ p.summary }}</p>
   <div class="hero__cta">
     <a class="btn btn--primary" href="{{ site.baseurl }}/portfolio/">Explore my work</a>
-    <a class="btn" href="#latest">Read the latest posts</a>
+    <a class="btn" href="#about">About me</a>
     <a class="btn" href="mailto:{{ p.email }}">Get in touch</a>
   </div>
 </section>
 
-<h2 class="section-title">Selected work</h2>
+<h2 class="section-title">Explore topics</h2>
+{% for group in site.data.topics %}
+<h3 class="group-title"><i class="{{ group.icon }}" aria-hidden="true"></i> {{ group.name }}</h3>
 <div class="hero-cards">
-  {% for item in p.journey %}
-  <a class="hero-card" href="{{ site.baseurl }}/portfolio/#{{ item.id }}">
-    <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
-    <strong>{{ item.title }}</strong>
-    <small>{{ item.story }}</small>
-    <span class="count">{{ item.place }} · {{ item.role }}</span>
-  </a>
-  {% endfor %}
-  <a class="hero-card" href="{{ site.baseurl }}/portfolio/#education">
-    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
-    <strong>Education</strong>
-    <small>{{ p.education.degree }} at {{ p.education.school }}.</small>
-    <span class="count">{{ p.education.period }}</span>
-  </a>
-</div>
-
-<h2 class="section-title" id="latest">Latest posts</h2>
-<div class="posts">
-  {% assign latest = site.posts | sort: "date" | reverse %}
-  {% for post in latest limit: 5 %}
-  <a class="post-card" href="{{ site.baseurl }}{{ post.url }}">
-    <h2>{{ post.title }}</h2>
-    <p>{{ post.excerpt | strip_html | strip_newlines | truncate: 180 }}</p>
-    <div class="meta">
-      {% if post.categories.size > 0 %}<span class="chip">{{ post.categories | first }}</span>{% endif %}
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-    </div>
-  </a>
+  {% for item in group.items %}
+  {% if item.external %}
+  <a class="hero-card" href="{{ item.url }}" target="_blank" rel="noopener">
   {% else %}
-  <p class="no-results">New writing is on the way.</p>
+  <a class="hero-card" href="{{ site.baseurl }}{{ item.url }}">
+  {% endif %}
+    <i class="{{ item.icon }}" aria-hidden="true"></i>
+    <strong>{{ item.title }}{% if item.external %} <span class="ext-arrow">↗</span>{% endif %}</strong>
+    <small>{{ item.desc }}</small>
+    <span class="count">{{ item.label }}</span>
+  </a>
   {% endfor %}
 </div>
+{% endfor %}
+
+<section class="about-section" id="about">
+  <h2 class="section-title">About me</h2>
+  <p class="about-lead">{{ p.summary }}</p>
+  <div class="about-grid">
+    <section class="about-card">
+      <h3>What I work on</h3>
+      <ul>
+        {% for item in p.journey %}
+        <li><strong>{{ item.title }}</strong> — {{ item.story }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section class="about-card">
+      <h3>Education</h3>
+      <p><strong>{{ p.education.degree }}</strong><br />{{ p.education.school }} · {{ p.education.period }}</p>
+      <ul>
+        {% for fact in p.education.facts %}
+        <li><strong>{{ fact.value }}</strong> — {{ fact.label }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+</section>

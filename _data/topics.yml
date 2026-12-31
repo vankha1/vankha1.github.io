@@ -1,0 +1,59 @@
+# Shared navigation and homepage topics, linked to content on this site.
+- name: Engineering
+  icon: fa-solid fa-laptop-code
+  items:
+    - title: AI Engineering
+      icon: fa-solid fa-robot
+      url: /portfolio/#ai
+      match: /portfolio
+      desc: AI workflows for vulnerability fixes and regression testing
+      label: Featured work
+    - title: Contact Center Systems
+      icon: fa-solid fa-headset
+      url: /portfolio/#contactcenter
+      match: /portfolio
+      desc: Backend services and integrations for banking contact centers
+      label: Featured work
+    - title: Engineering Toolkit
+      icon: fa-solid fa-screwdriver-wrench
+      url: /portfolio/#toolkit
+      match: /portfolio
+      desc: Languages, frameworks, infrastructure, and AI engineering
+      label: Skills
+
+- name: Writing
+  icon: fa-solid fa-pen-nib
+  items:
+    - title: About Me
+      icon: fa-solid fa-user
+      url: /#about
+      match: /
+      desc: Professional background and education
+      label: Profile
+    - title: Career Journey
+      icon: fa-solid fa-route
+      url: /portfolio/#ai
+      match: /portfolio
+      desc: Projects and experience across engineering
+      label: Experience
+
+- name: Resources
+  icon: fa-solid fa-book-open
+  items:
+    - title: CV / Resume
+      icon: fa-solid fa-file-pdf
+      url: /images/Resume_Vo_Van_Kha.pdf
+      desc: View or download my resume
+      label: PDF
+    - title: GitHub
+      icon: fa-brands fa-github
+      url: https://github.com/vankha1
+      external: true
+      desc: Projects and code
+      label: Profile
+    - title: LinkedIn
+      icon: fa-brands fa-linkedin
+      url: https://www.linkedin.com/in/vo-van-kha-6b17a6190
+      external: true
+      desc: Connect with me professionally
+      label: Profile

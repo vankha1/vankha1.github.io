@@ -10,8 +10,28 @@
     <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">☰</button>
   </div>
   <nav id="main-nav" class="main-nav" aria-label="Main navigation">
-    <a class="nav-top" href="{{ site.baseurl }}/#latest" data-match="/"><i class="fa-solid fa-book-open"></i>Blog</a>
-    <a class="nav-top" href="{{ site.baseurl }}/about/" data-match="/about"><i class="fa-solid fa-user"></i>About</a>
+    <a class="nav-top" href="{{ site.baseurl }}/#about" data-match="/"><i class="fa-solid fa-user"></i>About</a>
     <a class="nav-top" href="{{ site.baseurl }}/portfolio/" data-match="/portfolio"><i class="fa-solid fa-briefcase"></i>Portfolio</a>
+    {% for group in site.data.topics %}
+    <div class="nav-group">
+      <button class="nav-top nav-group__btn" type="button" aria-expanded="false" aria-haspopup="true">
+        <i class="{{ group.icon }}"></i>{{ group.name }}<i class="fa-solid fa-chevron-down caret"></i>
+      </button>
+      <div class="nav-menu" role="menu">
+        <span class="nav-menu__title">{{ group.name }}</span>
+        {% for item in group.items %}
+          {% if item.external %}
+          <a role="menuitem" class="ext" href="{{ item.url }}" target="_blank" rel="noopener">
+            <i class="{{ item.icon }}"></i><span>{{ item.title }} <em class="ext-arrow">↗</em><small>{{ item.desc }}</small></span>
+          </a>
+          {% else %}
+          <a role="menuitem" href="{{ site.baseurl }}{{ item.url }}" data-match="{{ item.match }}">
+            <i class="{{ item.icon }}"></i><span>{{ item.title }}<small>{{ item.desc }}</small></span>
+          </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
   </nav>
 </header>
