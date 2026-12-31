@@ -3,6 +3,9 @@
   <head>
     <title>{% if page.title %}{{ page.title }} – {% endif %}{{ site.name }}</title>
     {% include meta.html %}
+    <script>
+      document.documentElement.setAttribute('data-theme', localStorage.getItem('site-theme') === 'light' ? 'light' : 'dark');
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

@@ -4,7 +4,24 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  document.body.classList.add('dark-mode');
+  var themeToggle = $('#theme-toggle'), themeIcon = $('#theme-toggle-icon'), themeLabel = $('#theme-toggle-label');
+  function setTheme(theme, persist) {
+    var nextTheme = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', nextTheme);
+    if (themeToggle) {
+      var targetTheme = nextTheme === 'dark' ? 'light' : 'dark';
+      themeToggle.setAttribute('aria-label', 'Switch to ' + targetTheme + ' mode');
+      themeToggle.setAttribute('title', 'Switch to ' + targetTheme + ' mode');
+      themeToggle.setAttribute('aria-pressed', nextTheme === 'light');
+      themeIcon.className = 'fa-solid ' + (targetTheme === 'light' ? 'fa-sun' : 'fa-moon');
+      themeLabel.textContent = targetTheme === 'light' ? 'Light' : 'Dark';
+    }
+    if (persist) localStorage.setItem('site-theme', nextTheme);
+  }
+  setTheme(document.documentElement.getAttribute('data-theme') || 'dark', false);
+  if (themeToggle) themeToggle.addEventListener('click', function () {
+    setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+  });
 
   // ---- Active nav link, dropdown groups + mobile menu ----
   var path = location.pathname.replace(/\/$/, '') || '/';
