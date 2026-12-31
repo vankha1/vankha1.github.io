@@ -75,7 +75,7 @@ a { color: var(--accent); &:hover { color: var(--h2); } }
   position: relative;
   top: auto;
   width: calc(100% - 20px);
-  max-width: 1100px;
+  max-width: 740px;
   margin: 18px auto 0;
   border: 0;
   border-top: 2px solid var(--accent);
@@ -86,6 +86,7 @@ a { color: var(--accent); &:hover { color: var(--h2); } }
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
+.page-wide .site-header { max-width: 1100px; }
 .site-header__bar {
   display: flex;
   align-items: center;
@@ -142,14 +143,19 @@ a { color: var(--accent); &:hover { color: var(--h2); } }
   font: 500 var(--type-meta) var(--ui-font);
 }
 .nav-label {
+  display: inline-flex;
+  align-items: center;
   margin-right: 8px;
   padding: 10px 14px 0 0;
   border-right: 1px solid var(--border);
   color: var(--muted);
   font-size: var(--type-label);
+  font-weight: 600;
   letter-spacing: .12em;
   text-transform: uppercase;
+  text-decoration: none;
 }
+.nav-label:hover { color: var(--accent); }
 .main-nav > .nav-top, .main-nav .nav-group__btn {
   display: inline-flex;
   align-items: center;
