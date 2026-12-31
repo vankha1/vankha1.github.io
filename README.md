@@ -58,6 +58,7 @@ Available categories:
 - `system-design` — architecture, reliability, and trade-offs
 - `engineering-blogs` — backend engineering and AI workflows
 - `coding-practice` — coding exercises and problem-solving
+- `interview` — password-gated interview study notes
 - `opinion` — engineering opinions and reflections
 - `archives` — career milestones and older notes
 
@@ -66,12 +67,21 @@ _posts/
 ├── archives/
 ├── coding-practice/
 ├── engineering-blogs/
+├── interview/
 ├── opinion/
 ├── system-design/
 └── legacy/
 ```
 
 Use the same category in the folder path and the `categories` front matter. The folder keeps source files organized; the front matter controls which archive page lists the post. The old starter post is kept separately in `_posts/legacy/`.
+
+Interview posts use `layout: post`, `categories: [interview]`, and `password_gate: true` in their front matter. The Interview archive is also password-gated. This is only a client-side convenience gate: GitHub Pages serves static files, so it does not prevent someone from reading the generated source or opening a direct post URL. Do not put confidential information in this section. To change the passphrase, generate a new SHA-256 hash locally with:
+
+```powershell
+python -c "import getpass,hashlib; print(hashlib.sha256(getpass.getpass('New Interview passphrase: ').encode()).hexdigest())"
+```
+
+Replace `passwordHash` in `assets/js/interview-gate.js` with that hash. Share the passphrase separately with intended readers; do not commit the passphrase itself.
 
 The date in the filename sets the post date. Start the body with `##` headings because the post layout displays the title as the page's main heading.
 

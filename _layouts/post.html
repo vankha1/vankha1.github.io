@@ -11,6 +11,11 @@ layout: default
     </div>
   </header>
 
+  {% if page.password_gate %}
+  {% include interview-gate.html %}
+  <div id="interview-content" hidden>
+  {% endif %}
+
   <details class="toc" id="toc" hidden>
     <summary>On this page</summary>
   </details>
@@ -20,4 +25,7 @@ layout: default
   </div>
 
   {% include disqus.html %}
+  {% if page.password_gate %}
+  </div>
+  {% endif %}
 </article>

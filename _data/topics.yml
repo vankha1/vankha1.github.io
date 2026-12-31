@@ -21,6 +21,11 @@
 - name: Writing
   icon: fa-solid fa-pen-nib
   items:
+    - title: Interview
+      icon: fa-solid fa-lock
+      category: interview
+      desc: Interview preparation notes and study guides
+      unit: articles
     - title: Opinion
       icon: fa-solid fa-lightbulb
       category: opinion

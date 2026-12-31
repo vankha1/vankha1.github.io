@@ -1,0 +1,12 @@
+<section class="interview-gate" aria-labelledby="interview-gate-title">
+  <h2 id="interview-gate-title">Interview notes</h2>
+  <p>Enter the shared passphrase to open these study materials.</p>
+  <form id="interview-unlock-form">
+    <label for="interview-passphrase">Passphrase</label>
+    <input id="interview-passphrase" name="passphrase" type="password" autocomplete="current-password" required />
+    <button type="submit">Unlock</button>
+  </form>
+  <p class="interview-gate__status" id="interview-gate-status" role="status" aria-live="polite"></p>
+  <p class="interview-gate__notice">This is a convenience gate only. The site is static, so page source and direct URLs are not confidential.</p>
+</section>
+<script src="{{ site.baseurl }}/assets/js/interview-gate.js" defer></script>

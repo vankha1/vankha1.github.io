@@ -1,0 +1,58 @@
+.interview-gate {
+  margin: 20px 0;
+  padding: clamp(18px, 4vw, 28px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+
+  h2 { margin: 0; color: #fff; }
+  p { color: var(--muted); }
+
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 10px;
+  }
+
+  label {
+    flex: 0 0 100%;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  input {
+    flex: 1 1 220px;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--text);
+    font: inherit;
+  }
+
+  button {
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent-strong);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover { background: var(--accent); }
+  }
+
+  .interview-gate__status {
+    min-height: 1.5em;
+    margin-bottom: 0;
+    color: #ffb4ab;
+  }
+
+  .interview-gate__notice {
+    margin-bottom: 0;
+    font-size: 0.82rem;
+  }
+}

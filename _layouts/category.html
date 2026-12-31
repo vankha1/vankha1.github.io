@@ -20,6 +20,11 @@ layout: default
   {% if cat_desc != "" %}<p>{{ cat_desc }}</p>{% endif %}
 </div>
 
+{% if page.password_gate %}
+{% include interview-gate.html %}
+<div id="interview-content" hidden>
+{% endif %}
+
 <div class="search-container">
   <input
     type="search"
@@ -48,3 +53,6 @@ layout: default
 
 <div id="no-results" class="no-results" hidden><span>😕</span>No articles found.</div>
 <div class="pagination" id="pagination"></div>
+{% if page.password_gate %}
+</div>
+{% endif %}
