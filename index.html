@@ -24,7 +24,7 @@ wide: true
           <span class="journal-eyebrow">The notebook</span>
           <h2 id="latest-notes-title">Latest notes</h2>
         </div>
-        <span class="journal-mono">Recent writing</span>
+        <span class="journal-meta">Recent writing</span>
       </header>
 
       <div class="journal-feed">
@@ -42,7 +42,7 @@ wide: true
                 {% endfor %}
               {% endfor %}
               <a class="journal-entry" href="{{ site.baseurl }}{{ post.url }}">
-                <time class="journal-mono" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+                <time class="journal-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
                 <span class="journal-entry__copy">
                   <span class="journal-category">{{ category_label }}</span>
                   <strong>{{ post.title }}</strong>
@@ -84,7 +84,7 @@ wide: true
       {% assign interview_count = site.posts | where: "categories", "interview" | size %}
       <section class="journal-interview" aria-labelledby="interview-library-title">
         <div class="journal-interview__preview" aria-hidden="true">
-          <span class="journal-mono">Interview / {{ interview_count }} study notes</span>
+          <span class="journal-meta">Interview / {{ interview_count }} study notes</span>
           <div class="journal-skeleton"></div>
           <div class="journal-skeleton"></div>
           <div class="journal-skeleton journal-skeleton--short"></div>
