@@ -5,8 +5,8 @@
   </div>
   <div class="about-layout">
     <aside class="about-aside">
-      <p class="about-lead">{{ p.summary }}</p>
-      <p>My experience spans backend services for banking contact centers and AI-assisted engineering workflows. I work across API design, event-driven integrations, data migration, testing, and the operational details needed to run systems reliably.</p>
+      <p class="about-lead">I build backend services and AI-assisted engineering workflows, with a focus on reliability, clear design, and measurable outcomes.</p>
+      <p>My work spans API design, event-driven integrations, data migration, test automation, and AI-assisted development. I enjoy turning complex requirements into systems that are easier to verify and operate.</p>
       <div class="about-principles">
         <h3>What guides my work</h3>
         <p><strong>Verify changes.</strong> Pair automation with deterministic checks, including Java REST APIs with 95% test coverage.</p>
@@ -18,9 +18,10 @@
     <div class="about-timeline">
       {% for role in p.journey %}
       <article class="about-role">
-        <p class="about-role__meta">{{ role.period }} · {{ role.place }} · {{ role.role }}</p>
-        <h3>{{ role.title }}</h3>
-        <p class="about-role__story">{{ role.story }}</p>
+        <p class="about-role__meta">{{ role.period }} · {{ role.role }}</p>
+        {% if role.id == "ai" %}
+        <h3>AI engineering automation</h3>
+        <p class="about-role__story">Building AI-enabled workflows that automate repetitive engineering tasks and verify changes through CI.</p>
         <div class="about-projects">
           {% for project in role.projects %}
           <article class="about-project">
@@ -32,6 +33,32 @@
           </article>
           {% endfor %}
         </div>
+        {% else %}
+        <h3>Backend services and integrations</h3>
+        <p class="about-role__story">Designing APIs, data workflows, and applications with an emphasis on reliability, maintainability, and safe delivery.</p>
+        <div class="about-projects">
+          <article class="about-project">
+            <h4>Event-driven data migration</h4>
+            <p>Designed a relational schema and migrated 3,000+ records from DynamoDB to PostgreSQL using Python.</p>
+            <div class="about-tags"><span>Python</span><span>PostgreSQL</span><span>Kafka</span></div>
+          </article>
+          <article class="about-project">
+            <h4>API and speech services</h4>
+            <p>Built REST APIs with DDD and Hexagonal Architecture, alongside text-to-speech generation and service integrations.</p>
+            <div class="about-tags"><span>Java</span><span>DDD</span><span>AWS</span></div>
+          </article>
+          <article class="about-project">
+            <h4>Quality and resilient delivery</h4>
+            <p>Raised API test coverage to 95%, added caching and feature flags, and supported canary releases from 1% to 100%.</p>
+            <div class="about-tags"><span>JWT</span><span>Testing</span><span>Canary releases</span></div>
+          </article>
+          <article class="about-project">
+            <h4>Admin applications</h4>
+            <p>Delivered React and GraphQL features with role-based access control, bulk operations, and accessibility in mind.</p>
+            <div class="about-tags"><span>React</span><span>TypeScript</span><span>GraphQL</span></div>
+          </article>
+        </div>
+        {% endif %}
       </article>
       {% endfor %}
     </div>
@@ -54,7 +81,7 @@
   </div>
 
   <div class="about-contact">
-    <span>For conversations about backend engineering, contact-center systems, or engineering automation:</span>
+    <span>For conversations about backend engineering, distributed systems, or engineering automation:</span>
     <div>
       <a class="home-button home-button--primary" href="mailto:{{ p.email }}">Email me</a>
       <a class="home-button" href="https://github.com/{{ site.footer-links.github }}" target="_blank" rel="noopener">GitHub ↗</a>
