@@ -4,12 +4,20 @@ title: About
 permalink: /about/
 ---
 
-Some information about you!
+I’m a Software Engineer at NAB, working on contact center platforms and AI-enabled engineering automation. My work focuses on backend services, Java APIs, event-driven integrations, and making engineering workflows more reliable.
 
-### More Information
+## What I work on
 
-A place to include any other types of information that you'd like to include about yourself.
+- **Backend systems:** Java services, REST APIs, Kafka integrations, and PostgreSQL.
+- **Contact center platforms:** Amazon Connect integrations, configuration services, and omnichannel tools.
+- **AI engineering:** Automation for vulnerability remediation and regression testing.
 
-### Contact me
+## Education
 
-[email@domain.com](mailto:email@domain.com)
+I earned a Bachelor of Computer Science (Software Engineering) from Ho Chi Minh City University of Technology (HCMUT), graduating with a 3.6/4.0 GPA.
+
+## Get in touch
+
+- [Email](mailto:{{ site.footer-links.email }})
+- [GitHub](https://github.com/{{ site.footer-links.github }})
+- [LinkedIn](https://www.linkedin.com/in/{{ site.footer-links.linkedin }})

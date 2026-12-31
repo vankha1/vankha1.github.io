@@ -1,0 +1,17 @@
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="site-header__bar">
+    <a class="brand" href="{{ site.baseurl }}/">
+      <img src="{{ site.avatar }}" class="avatar" alt="{{ site.name }}" />
+      <span><strong>{{ site.name }}</strong><small>{{ site.description }}</small></span>
+    </a>
+    <button id="pdf-review-btn" class="icon-btn" type="button" title="View my CV" aria-label="View my CV">📄<span class="lbl"> CV</span></button>
+    <button id="social-btn" class="icon-btn" type="button" aria-label="Connect with me">🔗<span class="lbl"> Connect</span></button>
+    <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+  </div>
+  <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+    <a class="nav-top" href="{{ site.baseurl }}/#latest" data-match="/"><i class="fa-solid fa-book-open"></i>Blog</a>
+    <a class="nav-top" href="{{ site.baseurl }}/about/" data-match="/about"><i class="fa-solid fa-user"></i>About</a>
+    <a class="nav-top" href="{{ site.baseurl }}/portfolio/" data-match="/portfolio"><i class="fa-solid fa-briefcase"></i>Portfolio</a>
+  </nav>
+</header>

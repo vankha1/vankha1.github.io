@@ -1,52 +1,124 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
   <head>
-    <title>{% if page.title %}{{ page.title }} – {% endif %}{{ site.name }} – {{ site.description }}</title>
-
+    <title>{% if page.title %}{{ page.title }} – {% endif %}{{ site.name }}</title>
     {% include meta.html %}
-
-    <!--[if lt IE 9]>
-      <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-    <![endif]-->
-
-    <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
-    <link rel="alternate" type="application/rss+xml" title="{{ site.name }} - {{ site.description }}" href="{{ site.baseurl }}/feed.xml" />
-
-    <!-- Created with Jekyll Now - http://github.com/barryclark/jekyll-now -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="{{ site.baseurl }}/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.11.6/viewer.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="{{ site.name }}"
+      href="{{ site.baseurl }}/feed.xml" />
   </head>
 
   <body>
-    <div class="wrapper-masthead">
-      <div class="container">
-        <header class="masthead clearfix">
-          <a href="{{ site.baseurl }}/" class="site-avatar"><img src="{{ site.avatar }}" /></a>
+    {% include header.html %}
 
-          <div class="site-info">
-            <h1 class="site-name"><a href="{{ site.baseurl }}/">{{ site.name }}</a></h1>
-            <p class="site-description">{{ site.description }}</p>
-          </div>
-
-          <nav>
-            <a href="{{ site.baseurl }}/">Blog</a>
-            <a href="{{ site.baseurl }}/about">About</a>
-            <a href="{{ site.baseurl }}/portfolio/">Portfolio</a>
-          </nav>
+    <div id="pdf-modal-overlay" class="pdf-modal-overlay" aria-hidden="true">
+      <section class="pdf-modal" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
+        <header class="pdf-modal-header">
+          <h2 id="pdf-modal-title">CV / Resume</h2>
+          <span class="pdf-actions">
+            <a class="btn btn--sm" href="{{ site.baseurl }}/images/Resume_Vo_Van_Kha.pdf" target="_blank" rel="noopener">Open ↗</a>
+            <a class="btn btn--sm" href="{{ site.baseurl }}/images/Resume_Vo_Van_Kha.pdf" download>Download</a>
+          </span>
+          <button type="button" class="pdf-modal-close" id="pdf-modal-close" aria-label="Close">×</button>
         </header>
-      </div>
+        <div class="pdf-modal-body">
+          <iframe id="pdf-viewer-iframe" src="" title="CV PDF"></iframe>
+          <div id="pdf-pages" class="pdf-pages" hidden></div>
+        </div>
+      </section>
     </div>
 
-    <div id="main" role="main" class="container">
-      {{ content }}
+    {% assign fl = site.footer-links %}
+    <div id="social-modal-overlay" class="pdf-modal-overlay" aria-hidden="true">
+      <section class="pdf-modal social-modal" role="dialog" aria-modal="true" aria-labelledby="social-modal-title">
+        <header class="pdf-modal-header">
+          <h2 id="social-modal-title">Connect with me</h2>
+          <button type="button" class="pdf-modal-close" id="social-modal-close" aria-label="Close">×</button>
+        </header>
+        <div class="social-body">
+          <div class="social-list">
+            {% if fl.email %}
+            <div class="social-row">
+              <button class="social-item" type="button" data-qr="#b3261e,#8c1d18" data-colors="#ea4335,#fbbc05" data-icon="fa-solid fa-envelope" data-url="mailto:{{ fl.email }}?subject=Hello%20from%20your%20blog">
+                <i class="fa-solid fa-envelope"></i><span><strong>Email</strong><small>{{ fl.email }}</small></span>
+              </button>
+              <a class="social-open" href="mailto:{{ fl.email }}">Open</a>
+            </div>
+            {% endif %}
+            {% if fl.linkedin %}
+            <div class="social-row">
+              <button class="social-item" type="button" data-qr="#0a66c2,#004182" data-colors="#0a66c2,#378fe9" data-icon="fa-brands fa-linkedin" data-url="https://www.linkedin.com/in/{{ fl.linkedin }}">
+                <i class="fa-brands fa-linkedin"></i><span><strong>LinkedIn</strong><small>in/{{ fl.linkedin }}</small></span>
+              </button>
+              <a class="social-open" href="https://www.linkedin.com/in/{{ fl.linkedin }}" target="_blank" rel="noopener">Open</a>
+            </div>
+            {% endif %}
+            {% if fl.github %}
+            <div class="social-row">
+              <button class="social-item" type="button" data-qr="#24292f,#4b3a78" data-colors="#24292f,#6e5494" data-icon="fa-brands fa-github" data-url="https://github.com/{{ fl.github }}">
+                <i class="fa-brands fa-github"></i><span><strong>GitHub</strong><small>{{ fl.github }}</small></span>
+              </button>
+              <a class="social-open" href="https://github.com/{{ fl.github }}" target="_blank" rel="noopener">Open</a>
+            </div>
+            {% endif %}
+            {% if fl.facebook %}
+            <div class="social-row">
+              <button class="social-item" type="button" data-qr="#1259c3,#0a3a8a" data-colors="#1877f2,#0a4fc4" data-icon="fa-brands fa-facebook" data-url="https://www.facebook.com/{{ fl.facebook }}">
+                <i class="fa-brands fa-facebook"></i><span><strong>Facebook</strong><small>{{ fl.facebook }}</small></span>
+              </button>
+              <a class="social-open" href="https://www.facebook.com/{{ fl.facebook }}" target="_blank" rel="noopener">Open</a>
+            </div>
+            {% endif %}
+            {% if fl.instagram %}
+            <div class="social-row">
+              <button class="social-item" type="button" data-qr="#c2185b,#833ab4,#4a3fb5" data-colors="#f58529,#dd2a7b,#8134af" data-icon="fa-brands fa-instagram" data-url="https://instagram.com/{{ fl.instagram }}">
+                <i class="fa-brands fa-instagram"></i><span><strong>Instagram</strong><small>@{{ fl.instagram }}</small></span>
+              </button>
+              <a class="social-open" href="https://instagram.com/{{ fl.instagram }}" target="_blank" rel="noopener">Open</a>
+            </div>
+            {% endif %}
+          </div>
+          <div class="social-qr">
+            <div class="qr-box" id="qr-box"></div>
+            <div id="qr-label">Select a link to show its QR code</div>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <div class="wrapper-footer">
-      <div class="container">
-        <footer class="footer">
-          {% include svg-icons.html %}
-        </footer>
-      </div>
-    </div>
+    <main id="main" role="main" class="container">{{ content }}</main>
+
+    <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
+
+    <footer class="site-footer">
+      {% include svg-icons.html %}
+    </footer>
 
     {% include analytics.html %}
+
+    <script>
+      window.SITE = {
+        baseurl: '{{ site.baseurl }}',
+        pdf: '{{ site.baseurl }}/images/Resume_Vo_Van_Kha.pdf',
+      };
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.11.6/viewer.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+    <script src="{{ site.baseurl }}/assets/js/site.js"></script>
   </body>
 </html>

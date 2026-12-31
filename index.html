@@ -2,17 +2,50 @@
 layout: default
 ---
 
+{% assign p = site.data.portfolio %}
+<section class="hero">
+  <img class="hero__avatar" src="{{ site.avatar }}" alt="{{ site.name }}" />
+  <p class="hero__eyebrow">Software Engineer · Backend & AI Engineering</p>
+  <h1 class="hero__title">Hi, I'm <span class="grad">Khả</span>.</h1>
+  <p class="hero__sub">{{ p.summary }}</p>
+  <div class="hero__cta">
+    <a class="btn btn--primary" href="{{ site.baseurl }}/portfolio/">Explore my work</a>
+    <a class="btn" href="#latest">Read the latest posts</a>
+    <a class="btn" href="mailto:{{ p.email }}">Get in touch</a>
+  </div>
+</section>
+
+<h2 class="section-title">Selected work</h2>
+<div class="hero-cards">
+  {% for item in p.journey %}
+  <a class="hero-card" href="{{ site.baseurl }}/portfolio/#{{ item.id }}">
+    <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+    <strong>{{ item.title }}</strong>
+    <small>{{ item.story }}</small>
+    <span class="count">{{ item.place }} · {{ item.role }}</span>
+  </a>
+  {% endfor %}
+  <a class="hero-card" href="{{ site.baseurl }}/portfolio/#education">
+    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+    <strong>Education</strong>
+    <small>{{ p.education.degree }} at {{ p.education.school }}.</small>
+    <span class="count">{{ p.education.period }}</span>
+  </a>
+</div>
+
+<h2 class="section-title" id="latest">Latest posts</h2>
 <div class="posts">
-  {% for post in site.posts %}
-    <article class="post">
-
-      <h1><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h1>
-
-      <div class="entry">
-        {{ post.excerpt }}
-      </div>
-
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
-    </article>
+  {% assign latest = site.posts | sort: "date" | reverse %}
+  {% for post in latest limit: 5 %}
+  <a class="post-card" href="{{ site.baseurl }}{{ post.url }}">
+    <h2>{{ post.title }}</h2>
+    <p>{{ post.excerpt | strip_html | strip_newlines | truncate: 180 }}</p>
+    <div class="meta">
+      {% if post.categories.size > 0 %}<span class="chip">{{ post.categories | first }}</span>{% endif %}
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+    </div>
+  </a>
+  {% else %}
+  <p class="no-results">New writing is on the way.</p>
   {% endfor %}
 </div>
