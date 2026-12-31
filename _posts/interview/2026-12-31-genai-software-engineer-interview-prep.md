@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Gen AI Software Engineer Interview Prep"
+title: "[GenAI] Software Engineer Interview Prep"
 date: 2026-12-31
 categories: [interview]
 password_gate: true

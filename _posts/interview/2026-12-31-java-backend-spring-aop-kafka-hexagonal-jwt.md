@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Java Backend Interview: Spring Tx, Kafka, Architecture & JWT"
+title: "[Java] Backend: Spring Tx, Kafka, Architecture & JWT"
 date: 2026-12-31
 categories: [interview]
 password_gate: true

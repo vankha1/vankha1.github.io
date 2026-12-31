@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Junior to Junior+ Gen AI Interview Questions"
+title: "[GenAI] Junior to Junior+ Interview Questions"
 date: 2026-12-31
 categories: [interview]
 password_gate: true

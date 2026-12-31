@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Java & Spring Boot Interview Notes"
+title: "[Java] Spring Boot Interview Notes"
 date: 2026-12-31
 categories: [interview]
 password_gate: true

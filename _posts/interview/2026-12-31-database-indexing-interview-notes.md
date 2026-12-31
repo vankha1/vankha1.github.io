@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Database Indexing: Interview Notes"
+title: "[Database] Indexing Interview Notes"
 date: 2026-12-31
 categories: [interview]
 password_gate: true

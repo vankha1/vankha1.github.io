@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Kafka Announcement Management: Interview Scenarios"
+title: "[Kafka] Announcement Management: Interview Scenarios"
 date: 2026-12-31
 categories: [interview]
 password_gate: true
