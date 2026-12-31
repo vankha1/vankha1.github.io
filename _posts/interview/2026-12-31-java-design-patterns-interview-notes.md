@@ -1,5 +1,5 @@
 ---
-layout: interview-post
+layout: post
 title: "Java Design Patterns: Interview Notes"
 date: 2026-12-31
 categories: [interview]

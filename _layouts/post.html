@@ -12,8 +12,9 @@ layout: default
   </header>
 
   {% if page.password_gate %}
+  <div class="interview-protected is-locked">
   {% include interview-gate.html %}
-  <div id="interview-content" hidden>
+  <div id="interview-content" class="interview-protected__content" aria-hidden="true">
   {% endif %}
 
   <details class="toc" id="toc" hidden>
@@ -26,6 +27,7 @@ layout: default
 
   {% include disqus.html %}
   {% if page.password_gate %}
+  </div>
   </div>
   {% endif %}
 </article>

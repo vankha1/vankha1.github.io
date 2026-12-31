@@ -1,5 +1,5 @@
 ---
-layout: interview-post
+layout: post
 title: "Caching Interview Notes: Cache-Aside & Write-Through"
 date: 2026-12-31
 categories: [interview]

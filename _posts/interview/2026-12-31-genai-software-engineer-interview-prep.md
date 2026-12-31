@@ -1,5 +1,5 @@
 ---
-layout: interview-post
+layout: post
 title: "Gen AI Software Engineer Interview Prep"
 date: 2026-12-31
 categories: [interview]

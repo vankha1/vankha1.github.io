@@ -6,15 +6,22 @@
   var status = document.getElementById('interview-gate-status');
   if (!form || !content || !status) return;
 
+  var gate = form.closest('.interview-gate');
+  var protectedPanel = content.closest('.interview-protected');
   var storageKey = 'interview-access-granted';
-  var passwordHash = 'fcddf1d09deb85edbb3f106125a95c0d147c8c8ebe3dc71b189f476d4a420deb';
+  var passwordHash = '02540942346fdfbf21a94f8b823af2ae315f20cb71721c2cc6e205097d560840';
 
   function unlock() {
-    content.hidden = false;
-    form.closest('.interview-gate').hidden = true;
+    content.removeAttribute('aria-hidden');
+    protectedPanel.classList.remove('is-locked');
+    gate.hidden = true;
   }
 
-  if (sessionStorage.getItem(storageKey) === 'true') unlock();
+  try {
+    if (sessionStorage.getItem(storageKey) === 'true') unlock();
+  } catch (error) {
+    status.textContent = 'This browser cannot remember the unlocked state. You can still enter the password on this page.';
+  }
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
@@ -37,7 +44,11 @@
           return;
         }
 
-        sessionStorage.setItem(storageKey, 'true');
+        try {
+          sessionStorage.setItem(storageKey, 'true');
+        } catch (error) {
+          status.textContent = 'Access unlocked, but this browser could not remember it for other Interview pages.';
+        }
         unlock();
       })
       .catch(function () {

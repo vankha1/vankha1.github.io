@@ -21,8 +21,9 @@ layout: default
 </div>
 
 {% if page.password_gate %}
+<div class="interview-protected is-locked">
 {% include interview-gate.html %}
-<div id="interview-content" hidden>
+<div id="interview-content" class="interview-protected__content" aria-hidden="true">
 {% endif %}
 
 <div class="search-container">
@@ -54,5 +55,6 @@ layout: default
 <div id="no-results" class="no-results" hidden><span>😕</span>No articles found.</div>
 <div class="pagination" id="pagination"></div>
 {% if page.password_gate %}
+</div>
 </div>
 {% endif %}

@@ -1,5 +1,5 @@
 ---
-layout: interview-post
+layout: post
 title: "Junior to Junior+ Gen AI Interview Questions"
 date: 2026-12-31
 categories: [interview]

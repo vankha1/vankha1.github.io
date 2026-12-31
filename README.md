@@ -75,13 +75,13 @@ _posts/
 
 Use the same category in the folder path and the `categories` front matter. The folder keeps source files organized; the front matter controls which archive page lists the post. The old starter post is kept separately in `_posts/legacy/`.
 
-Interview posts use `layout: post`, `categories: [interview]`, and `password_gate: true` in their front matter. The Interview archive is also password-gated. This is only a client-side convenience gate: GitHub Pages serves static files, so it does not prevent someone from reading the generated source or opening a direct post URL. Do not put confidential information in this section. To change the passphrase, generate a new SHA-256 hash locally with:
+Interview posts use `layout: post`, `categories: [interview]`, and `password_gate: true` in their front matter. The Interview archive is also password-gated. The local `.env` file stores the current password and is excluded from Git. The client-side gate checks its SHA-256 hash in `assets/js/interview-gate.js`; if you change the value in `.env`, regenerate and replace that hash with:
 
 ```powershell
-python -c "import getpass,hashlib; print(hashlib.sha256(getpass.getpass('New Interview passphrase: ').encode()).hexdigest())"
+python -c "import hashlib; p=dict(line.strip().split('=',1) for line in open('.env',encoding='utf-8') if '=' in line)['INTERVIEW_PASSWORD']; print(hashlib.sha256(p.encode()).hexdigest())"
 ```
 
-Replace `passwordHash` in `assets/js/interview-gate.js` with that hash. Share the passphrase separately with intended readers; do not commit the passphrase itself.
+Replace `passwordHash` in `assets/js/interview-gate.js` with that hash. GitHub Pages is static, so this is only a UI gate: the hash and post content can still be inspected in the published files. Do not use it for confidential information.
 
 The date in the filename sets the post date. Start the body with `##` headings because the post layout displays the title as the page's main heading.
 
