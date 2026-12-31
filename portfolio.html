@@ -8,32 +8,10 @@ permalink: /portfolio/
 <div class="pf">
   <section class="pf-hero">
     <p class="pf-kicker">My engineering journey: 2021 -> now</p>
-    <h1>What I've been<br /><span>building</span>.</h1>
+    <h1>What I've been <span>building</span>.</h1>
     <p>{{ p.summary }}</p>
     <div class="pf-cta">
       <a class="btn btn--primary" href="#ai">Start the journey ↓</a>
-      <a
-        class="btn"
-        href="{{ site.baseurl }}/images/Resume_Vo_Van_Kha.pdf"
-        target="_blank"
-        rel="noopener"
-        >CV</a
-      >
-      <a
-        class="btn"
-        href="https://github.com/{{ gh }}"
-        target="_blank"
-        rel="noopener"
-        >GitHub</a
-      >
-      <a
-        class="btn"
-        href="https://www.linkedin.com/in/{{ site.footer-links.linkedin }}"
-        target="_blank"
-        rel="noopener"
-        >LinkedIn</a
-      >
-      <a class="btn" href="mailto:{{ p.email }}">Email</a>
     </div>
     <ul class="pf-stats">
       {% for s in p.stats %}

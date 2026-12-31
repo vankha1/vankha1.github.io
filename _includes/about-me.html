@@ -75,7 +75,18 @@
       <span class="home-kicker">Toolkit</span>
       <h3>Tools and technologies</h3>
       {% for group in p.skills %}
-      <div class="about-skill-group"><strong>{{ group.name }}</strong><div class="about-tags">{% for skill in group.items %}<span>{{ skill }}</span>{% endfor %}</div></div>
+      <div class="about-skill-group">
+        <strong>{{ group.name }}</strong>
+        <div class="about-tags">
+          {% for skill in group.items %}
+            {% assign tech_logo = p.logos[skill] %}
+            <span class="tech-chip">
+              {% if tech_logo.fa %}<i class="{{ tech_logo.fa }}" aria-hidden="true"></i>{% endif %}
+              {{ skill }}
+            </span>
+          {% endfor %}
+        </div>
+      </div>
       {% endfor %}
     </section>
   </div>

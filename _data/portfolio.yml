@@ -69,19 +69,18 @@ skills:
   - { name: "Observability", items: [OpenSearch] }
   - { name: "AI Engineering", items: [AI Agents, RAG, MCP] }
 
-# Logos for tech names: `img` is a file in images/tech, `fa` is a Font Awesome icon.
-# `invert` turns a black logo white for the dark theme.
+# Icons used beside technology names in the Toolkit.
 logos:
-  Java: { img: java.svg }
+  Java: { fa: "fa-brands fa-java" }
   Spring Boot: { fa: "fa-solid fa-leaf" }
-  Python: { img: python.svg }
-  JavaScript: { img: javascript.svg }
-  TypeScript: { img: typescript.svg }
-  ReactJS: { img: react.svg }
-  React Native: { img: react.svg }
+  Python: { fa: "fa-brands fa-python" }
+  JavaScript: { fa: "fa-brands fa-js" }
+  TypeScript: { fa: "fa-solid fa-code" }
+  ReactJS: { fa: "fa-brands fa-react" }
+  React Native: { fa: "fa-solid fa-mobile-screen-button" }
   GraphQL: { fa: "fa-solid fa-share-nodes" }
   Microservices: { fa: "fa-solid fa-cubes" }
-  Kafka: { img: kafka.svg, invert: true }
+  Kafka: { fa: "fa-solid fa-diagram-project" }
   PostgreSQL: { fa: "fa-solid fa-database" }
   DynamoDB: { fa: "fa-solid fa-database" }
   Amazon Connect: { fa: "fa-solid fa-headset" }

@@ -440,7 +440,9 @@ h1, h2, h3, h4, h5, h6, .site-name { font-family: inherit; }
   h4 { margin: 0 0 4px; color: #eee; font-size: 1rem; line-height: 1.4; }
   p { margin: 0; color: #b8b8c1; font-size: .93rem; line-height: 1.6; } }
 .about-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px;
-  span { padding: 3px 8px; border: 1px solid var(--border); border-radius: 999px; color: #bdbdc6; font-size: .78rem; line-height: 1.5; } }
+  span { padding: 3px 8px; border: 1px solid var(--border); border-radius: 999px; color: #bdbdc6; font-size: .78rem; line-height: 1.5; }
+  .tech-chip { display: inline-flex; align-items: center; gap: 6px; }
+  .tech-chip i { color: var(--h2); font-size: .9rem; } }
 .about-details { display: grid; grid-template-columns: .8fr 1.2fr; gap: 14px; margin-top: 30px; }
 .about-detail { padding: 17px; border: 1px solid var(--border); border-radius: 13px; background: rgba(255,255,255,.025);
   h3 { margin: 4px 0 5px; color: #fff; font-size: 1.05rem; line-height: 1.4; }
