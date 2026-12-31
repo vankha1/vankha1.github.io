@@ -1,2 +1,2 @@
-{% assign mark = include.name | slice: 0, 1 | upcase %}
-<span class="pf-tech"><i aria-hidden="true">{{ mark }}</i>{{ include.name | escape }}</span>
+{% assign tech_logo = site.data.portfolio.logos[include.name] %}
+<span class="pf-tech"><i class="{{ tech_logo.fa | default: 'fa-solid fa-code' }}" aria-hidden="true"></i>{{ include.name | escape }}</span>

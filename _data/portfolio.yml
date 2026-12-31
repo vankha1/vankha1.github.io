@@ -79,16 +79,27 @@ logos:
   ReactJS: { fa: "fa-brands fa-react" }
   React Native: { fa: "fa-solid fa-mobile-screen-button" }
   GraphQL: { fa: "fa-solid fa-share-nodes" }
+  GraphQL BFF: { fa: "fa-solid fa-share-nodes" }
   Microservices: { fa: "fa-solid fa-cubes" }
   Kafka: { fa: "fa-solid fa-diagram-project" }
   PostgreSQL: { fa: "fa-solid fa-database" }
   DynamoDB: { fa: "fa-solid fa-database" }
   Amazon Connect: { fa: "fa-solid fa-headset" }
   AWS S3: { fa: "fa-solid fa-box-archive" }
+  S3: { fa: "fa-solid fa-box-archive" }
+  AWS Polly: { fa: "fa-solid fa-volume-high" }
+  DDD: { fa: "fa-solid fa-cubes" }
+  JWT: { fa: "fa-solid fa-key" }
+  Caching: { fa: "fa-solid fa-memory" }
+  Feature flags: { fa: "fa-solid fa-toggle-on" }
   OpenSearch: { fa: "fa-solid fa-magnifying-glass" }
   AI Agents: { fa: "fa-solid fa-robot" }
+  AI Agent: { fa: "fa-solid fa-robot" }
   RAG: { fa: "fa-solid fa-book" }
   MCP: { fa: "fa-solid fa-plug" }
+  Milvus: { fa: "fa-solid fa-database" }
+  DBOS: { fa: "fa-solid fa-gears" }
+  Cursor CLI: { fa: "fa-solid fa-terminal" }
 
 education:
   school: Ho Chi Minh City University of Technology (HCMUT)

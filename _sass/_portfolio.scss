@@ -89,7 +89,7 @@ nav.pf-map { float: none; display: flex; overflow-x: auto; gap: 8px; margin: 24p
 .pf-tech { display: inline-flex; align-items: center; gap: 7px; padding: 3px 9px; border: 1px solid var(--border); border-radius: 8px; transition: translate 0.2s, border-color 0.2s;
   img { width: 15px; height: 15px; margin: 0; object-fit: contain; }
   img.is-inverted { filter: brightness(0) invert(1); }
-  i { font-style: normal; color: var(--accent); }
+  i { width: 1em; color: var(--accent); text-align: center; }
   &:hover { translate: 0 -3px; border-color: var(--accent); }
 }
 .pf-card .pf-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
