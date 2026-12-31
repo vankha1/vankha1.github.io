@@ -1,43 +1,82 @@
 ---
 layout: default
+wide: true
 ---
 
 {% assign p = site.data.portfolio %}
-<section class="hero">
-  <img class="hero__avatar" src="{{ site.avatar }}" alt="{{ site.name }}" />
-  <p class="hero__eyebrow">Software Engineer · Backend & AI Engineering</p>
-  <h1 class="hero__title">Hi, I'm <span class="grad">Khả</span>.</h1>
-  <p class="hero__sub">{{ p.summary }}</p>
-  <div class="hero__cta">
-    <a class="btn btn--primary" href="{{ site.baseurl }}/portfolio/">Explore my work</a>
-    <a class="btn" href="#about">About me</a>
-    <a class="btn" href="mailto:{{ p.email }}">Get in touch</a>
-  </div>
-</section>
+{% assign coverage = p.stats | where: "label", "test coverage on Java REST APIs" | first %}
+{% assign regression = p.stats | where: "label", "regression testing time" | first %}
+<div class="home-page" id="home">
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="home-hero__content">
+      <p class="home-eyebrow">Software Engineer · Backend &amp; AI Engineering</p>
+      <h1 id="home-title">I build reliable systems <span>and better ways to build them.</span></h1>
+      <p class="home-intro">{{ p.summary }}</p>
+      <div class="home-actions">
+        <a class="home-button home-button--primary" href="{{ site.baseurl }}/portfolio/">Explore my work <span aria-hidden="true">↗</span></a>
+        <a class="home-button" href="#about">A little about me</a>
+      </div>
+      <p class="home-caption">Backend systems <span>·</span> Contact-center platforms <span>·</span> AI engineering</p>
+    </div>
 
-<h2 class="section-title">Explore topics</h2>
-{% for group in site.data.topics %}
-<h3 class="group-title"><i class="{{ group.icon }}" aria-hidden="true"></i> {{ group.name }}</h3>
-<div class="hero-cards">
-  {% for item in group.items %}
-  {% if item.category %}
-  <a class="hero-card" href="{{ site.baseurl }}/categories/{{ item.category }}/">
-  {% elsif item.external %}
-  <a class="hero-card" href="{{ item.url }}" target="_blank" rel="noopener">
-  {% else %}
-  <a class="hero-card" href="{{ site.baseurl }}{{ item.url }}">
-  {% endif %}
-    <i class="{{ item.icon }}" aria-hidden="true"></i>
-    <strong>{{ item.title }}{% if item.external %} <span class="ext-arrow">↗</span>{% endif %}</strong>
-    <small>{{ item.desc }}</small>
-    {% if item.category %}
-    <span class="count">{{ site.posts | where: "categories", item.category | size }} {{ item.unit }}</span>
-    {% else %}
-    <span class="count">{{ item.label }}</span>
-    {% endif %}
-  </a>
-  {% endfor %}
+    <aside class="home-profile" aria-label="Profile highlights">
+      <div class="home-profile__identity">
+        <img src="{{ site.avatar }}" alt="" />
+        <div><strong>{{ site.name }}</strong><small>Backend &amp; AI Engineering</small></div>
+      </div>
+      <p class="home-profile__focus"><span aria-hidden="true"></span> Focused on reliability and measurable outcomes</p>
+      <p class="home-profile__summary">From API design and integrations to testing, automation, and operational readiness.</p>
+      <div class="home-metrics">
+        {% if coverage %}<div class="home-metric"><strong>{{ coverage.value }}</strong><small>{{ coverage.label }}</small></div>{% endif %}
+        {% if regression %}<div class="home-metric"><strong>{{ regression.value }}</strong><small>{{ regression.label }}</small></div>{% endif %}
+      </div>
+    </aside>
+  </section>
+
+  <section class="home-section" aria-labelledby="explore-title">
+    <div class="home-section__heading">
+      <div><span class="home-kicker">Explore</span><h2 id="explore-title">What I work on</h2></div>
+      <p>A few paths into my engineering notes, writing, and useful resources.</p>
+    </div>
+    <div class="home-topics">
+      {% for group in site.data.topics %}
+      {% assign group_id = group.name | downcase %}
+      <article class="home-topic home-topic--{{ group_id }}" id="{{ group_id }}">
+        <i class="home-topic__icon {{ group.icon }}" aria-hidden="true"></i>
+        <h3>{{ group.name }}</h3>
+        {% case group.name %}
+          {% when "Engineering" %}<p>Architecture, backend systems, and practical coding lessons.</p>
+          {% when "Writing" %}<p>Ideas and reflections from building and improving software.</p>
+          {% else %}<p>Quick access to my background, work, and public profiles.</p>
+        {% endcase %}
+        <div class="home-topic__links">
+          {% for item in group.items %}
+            {% if item.category %}
+            <a href="{{ site.baseurl }}/categories/{{ item.category }}/">
+            {% elsif item.external %}
+            <a href="{{ item.url }}" target="_blank" rel="noopener">
+            {% else %}
+            <a href="{{ site.baseurl }}{{ item.url }}">
+            {% endif %}
+              <span>{{ item.title }}</span>
+              {% if item.category %}
+              <small>{{ site.posts | where: "categories", item.category | size }}</small>
+              {% else %}
+              <small>{{ item.label }}</small>
+              {% endif %}
+            </a>
+          {% endfor %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% include about-me.html %}
+
+  <section class="home-contact" id="contact">
+    <div><span class="home-kicker">Get in touch</span><h2>Have a good problem to solve?</h2>
+      <p>Let’s talk about backend engineering, systems, or engineering automation.</p></div>
+    <a class="home-button home-button--primary" href="mailto:{{ p.email }}">Contact me <span aria-hidden="true">↗</span></a>
+  </section>
 </div>
-{% endfor %}
-
-{% include about-me.html %}

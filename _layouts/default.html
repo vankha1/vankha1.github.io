@@ -102,7 +102,7 @@
       </section>
     </div>
 
-    <main id="main" role="main" class="container">{{ content }}</main>
+    <main id="main" role="main" class="container{% if page.wide %} container--wide{% endif %}">{{ content }}</main>
 
     <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
 

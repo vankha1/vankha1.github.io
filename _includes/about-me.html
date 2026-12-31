@@ -1,74 +1,64 @@
 {% assign p = site.data.portfolio %}
-<section class="about-section" id="about">
-  <h2 class="section-title">About me</h2>
-  <p class="about-lead">{{ p.summary }}</p>
-  <p class="about-copy">
-    My experience spans backend services for banking contact centers and AI-assisted engineering workflows. I work across API design, event-driven integrations, data migration, testing, and the operational details needed to run systems reliably.
-  </p>
-
-  <h3 class="about-subtitle">1. Work and selected projects</h3>
-  <div class="about-experience">
-    {% for role in p.journey %}
-    <article class="about-card">
-      <p class="about-kicker">{{ role.period }} · {{ role.place }} · {{ role.role }}</p>
-      <h4>{{ role.title }}</h4>
-      <p>{{ role.story }}</p>
-      <ul class="about-projects">
-        {% for project in role.projects %}
-        <li>
-          <strong>{{ project.name }}</strong>
-          <p>{{ project.desc }}</p>
-        </li>
-        {% endfor %}
-      </ul>
-    </article>
-    {% endfor %}
+<section class="about-section home-section" id="about" aria-labelledby="about-title">
+  <div class="home-section__heading">
+    <div><span class="home-kicker">A bit more</span><h2 id="about-title">About me</h2></div>
   </div>
-
-  <h3 class="about-subtitle">2. What guides my engineering work</h3>
-  <div class="about-grid">
-    <article class="about-card">
-      <h4>Verify changes</h4>
-      <p>I pair automation with deterministic checks. My work includes Java REST APIs with 95% test coverage and AI-assisted fixes verified through CI.</p>
-    </article>
-    <article class="about-card">
-      <h4>Measure outcomes</h4>
-      <p>I look for practical results, such as reducing regression testing from about one day to one hour and saving roughly two days per sprint through vulnerability-fixing automation.</p>
-    </article>
-    <article class="about-card">
-      <h4>Plan for operations</h4>
-      <p>Recovery, observability, and safe rollout matter alongside the initial implementation. This has shaped my work on durable AI workflows and canary releases.</p>
-    </article>
-  </div>
-
-  <h3 class="about-subtitle">3. Education</h3>
-  <article class="about-card">
-    <h4>{{ p.education.degree }}</h4>
-    <p>{{ p.education.school }} · {{ p.education.period }}</p>
-    <ul>
-      {% for fact in p.education.facts %}
-      <li><strong>{{ fact.value }}</strong> — {{ fact.label }}</li>
-      {% endfor %}
-    </ul>
-  </article>
-
-  <h3 class="about-subtitle">4. Tools and technologies</h3>
-  <div class="about-skills">
-    {% for group in p.skills %}
-    <section class="about-card">
-      <h4>{{ group.name }}</h4>
-      <div class="about-skill-list">
-        {% for skill in group.items %}<span>{{ skill }}</span>{% endfor %}
+  <div class="about-layout">
+    <aside class="about-aside">
+      <p class="about-lead">{{ p.summary }}</p>
+      <p>My experience spans backend services for banking contact centers and AI-assisted engineering workflows. I work across API design, event-driven integrations, data migration, testing, and the operational details needed to run systems reliably.</p>
+      <div class="about-principles">
+        <h3>What guides my work</h3>
+        <p><strong>Verify changes.</strong> Pair automation with deterministic checks, including Java REST APIs with 95% test coverage.</p>
+        <p><strong>Measure outcomes.</strong> Reduce regression testing from about one day to one hour and save roughly two days per sprint through vulnerability-fixing automation.</p>
+        <p><strong>Plan for operations.</strong> Treat recovery, observability, and safe rollout as part of the implementation.</p>
       </div>
-    </section>
-    {% endfor %}
+    </aside>
+
+    <div class="about-timeline">
+      {% for role in p.journey %}
+      <article class="about-role">
+        <p class="about-role__meta">{{ role.period }} · {{ role.place }} · {{ role.role }}</p>
+        <h3>{{ role.title }}</h3>
+        <p class="about-role__story">{{ role.story }}</p>
+        <div class="about-projects">
+          {% for project in role.projects %}
+          <article class="about-project">
+            <h4>{{ project.name }}</h4>
+            <p>{{ project.desc }}</p>
+            {% if project.tags %}
+            <div class="about-tags">{% for tag in project.tags %}<span>{{ tag }}</span>{% endfor %}</div>
+            {% endif %}
+          </article>
+          {% endfor %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
   </div>
 
-  <h3 class="about-subtitle">5. Get in touch</h3>
-  <p class="about-copy">For conversations about backend engineering, contact-center systems, or engineering automation:</p>
+  <div class="about-details">
+    <section class="about-detail">
+      <span class="home-kicker">Education</span>
+      <h3>{{ p.education.degree }}</h3>
+      <p>{{ p.education.school }} <span>·</span> {{ p.education.period }}</p>
+      <ul>{% for fact in p.education.facts %}<li><strong>{{ fact.value }}</strong> — {{ fact.label }}</li>{% endfor %}</ul>
+    </section>
+    <section class="about-detail">
+      <span class="home-kicker">Toolkit</span>
+      <h3>Tools and technologies</h3>
+      {% for group in p.skills %}
+      <div class="about-skill-group"><strong>{{ group.name }}</strong><div class="about-tags">{% for skill in group.items %}<span>{{ skill }}</span>{% endfor %}</div></div>
+      {% endfor %}
+    </section>
+  </div>
+
   <div class="about-contact">
-    <a class="btn btn--primary" href="mailto:{{ p.email }}">Email me</a>
-    <a class="btn" href="https://github.com/{{ site.footer-links.github }}" target="_blank" rel="noopener">GitHub</a>
-    <a class="btn" href="https://www.linkedin.com/in/{{ site.footer-links.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+    <span>For conversations about backend engineering, contact-center systems, or engineering automation:</span>
+    <div>
+      <a class="home-button home-button--primary" href="mailto:{{ p.email }}">Email me</a>
+      <a class="home-button" href="https://github.com/{{ site.footer-links.github }}" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="home-button" href="https://www.linkedin.com/in/{{ site.footer-links.linkedin }}" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
   </div>
 </section>
