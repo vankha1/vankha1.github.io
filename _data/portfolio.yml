@@ -1,0 +1,104 @@
+# Content for /portfolio/ (edit here, the layout lives in portfolio.html)
+email: "vovankha.work@gmail.com"
+summary: Backend Engineer at NAB with 1.5+ years of experience in banking, specializing in contact center systems (Amazon Connect), Java APIs, event-driven integration and AI-assisted engineering workflows.
+
+stats:
+  - { value: "3,000+", label: "records migrated from DynamoDB to PostgreSQL" }
+  - { value: "~2 days", label: "saved per sprint by AI vulnerability fixing" }
+  - { value: "1 day → 1 hr", label: "regression testing time" }
+  - { value: "95%", label: "test coverage on Java REST APIs" }
+
+# The journey, latest first, grouped by domain.
+journey:
+  - id: ai
+    short: AI Engineering
+    place: NAB
+    title: AI Engineering Automation
+    role: Software Engineer
+    period: Jun 2025 – Present
+    color: "#fb7185"
+    story: "AI agents that take care of repetitive engineering work."
+    projects:
+      - name: AI Vulnerability Remediation
+        desc: Workflow that scans services, fixes issues with an AI coding agent and verifies through CI, with durable recovery, scheduled scans and live progress. Used by several teams.
+        flow: [Snyk scan, AI agent fix, CI verify, Pull request]
+        tags: [Python, RAG, Milvus, DBOS]
+      - name: Regression Test Automation
+        desc: Designed and built an agent loop that runs test cases and fixes failing scripts, cutting regression from about 1 day to about 1 hour.
+        flow: [Test cases, AI agent, Browser run, Self-fix]
+        tags: [AI Agent, MCP, Cursor CLI]
+
+  - id: contactcenter
+    short: Contact Center Platform
+    place: NAB
+    title: Contact Center Platform
+    role: Backend Engineer
+    period: Jun 2025 – Present
+    color: "#a78bfa"
+    story: "Services and tools for bankers in a banking contact center."
+    projects:
+      - name: Announcement Management
+        desc: Voice and chat prompt management. Designed the PostgreSQL schema and migrated 3,000+ records from DynamoDB with a Python script.
+        flow: [Prompt event, Kafka, Announcement service, PostgreSQL]
+        tags: [Kafka, PostgreSQL, S3]
+      - name: Terms and Conditions
+        desc: RESTful APIs using DDD and Hexagonal Architecture, with text-to-speech audio generation.
+        flow: [REST API, Use case, AWS Polly, S3]
+        tags: [Java, DDD, AWS Polly]
+      - name: Favorites Management
+        desc: Java REST APIs integrated with Amazon Connect, secured with JWT, with 95% test coverage and OpenSearch alerts.
+        flow: [Softphone, REST API, Amazon Connect, OpenSearch]
+        tags: [Java, JWT, Amazon Connect]
+      - name: Omnichannel Configuration
+        desc: In-memory caching to reduce calls between services, and a canary rollout from 1% to 100% with dual read/write and feature flags.
+        flow: [Softphone, Local cache, Config service, Canary rollout]
+        tags: [Caching, Feature flags]
+      - name: Admin Portal and Softphone
+        desc: React and GraphQL features with a BFF, role-based access control, bulk operations and accessibility.
+        flow: [React, GraphQL BFF, RBAC, Services]
+        tags: [ReactJS, TypeScript, GraphQL]
+
+pets:
+  - group: Pinned
+    repos: []
+    # - { name: your-repo, lang: Java, desc: "..." }
+
+skills:
+  - { name: "Languages & Frameworks", items: [Java, Spring Boot, Python, JavaScript, TypeScript, ReactJS, React Native, GraphQL] }
+  - { name: "Systems & Infrastructure", items: [Microservices, Kafka, PostgreSQL, DynamoDB, Amazon Connect, AWS S3] }
+  - { name: "Observability", items: [OpenSearch] }
+  - { name: "AI Engineering", items: [AI Agents, RAG, MCP] }
+
+# Logos for tech names: `img` is a file in images/tech, `fa` is a Font Awesome icon.
+# `invert` turns a black logo white for the dark theme.
+logos:
+  Java: { img: java.svg }
+  Spring Boot: { fa: "fa-solid fa-leaf" }
+  Python: { img: python.svg }
+  JavaScript: { img: javascript.svg }
+  TypeScript: { img: typescript.svg }
+  ReactJS: { img: react.svg }
+  React Native: { img: react.svg }
+  GraphQL: { fa: "fa-solid fa-share-nodes" }
+  Microservices: { fa: "fa-solid fa-cubes" }
+  Kafka: { img: kafka.svg, invert: true }
+  PostgreSQL: { fa: "fa-solid fa-database" }
+  DynamoDB: { fa: "fa-solid fa-database" }
+  Amazon Connect: { fa: "fa-solid fa-headset" }
+  AWS S3: { fa: "fa-solid fa-box-archive" }
+  OpenSearch: { fa: "fa-solid fa-magnifying-glass" }
+  AI Agents: { fa: "fa-solid fa-robot" }
+  RAG: { fa: "fa-solid fa-book" }
+  MCP: { fa: "fa-solid fa-plug" }
+
+education:
+  school: Ho Chi Minh City University of Technology (HCMUT)
+  degree: Bachelor of Computer Science (Software Engineering)
+  period: Sep 2021 – Sep 2025
+  photos: 
+    - { src: Kha_graduate.jpg, width: 984, height: 652, show: 560, caption: "Graduation ceremony, Nov 2025", alt: "Receiving the degree on stage at the HCMUT graduation ceremony" }
+  facts: 
+    - { value: "3.6/4.0", label: "GPA, graduated Very Good" }
+    - { value: "9.2/10", label: "Thesis: EduRPA Platform" }
+    - { value: "830/990", label: "TOEIC Listening & Reading" }
+    - { value: "240/400", label: "TOEIC Speaking & Writing" }

@@ -1,0 +1,2 @@
+{% assign mark = include.name | slice: 0, 1 | upcase %}
+<span class="pf-tech"><i aria-hidden="true">{{ mark }}</i>{{ include.name | escape }}</span>
