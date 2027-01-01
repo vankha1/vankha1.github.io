@@ -80,8 +80,6 @@ Khi lượng traffic tăng, chúng ta dần bổ sung các thành phần.
 
 ### **A. GeoDNS**
 
-[DNS-based traffic routing for global application deployment | Google Cloud Blog](https://images.openai.com/static-rsc-4/mMU4hViSQmflXmmTI-ZC5dTJI1sqY5jFDLwS6x5CwQszmClMYCrdYEY0SdpGgl1_VJisfEb1N_x04seQ1XWucMyTBnutcXm0bWnNX4sdfmx9Ypzb_ZaWy2WwcseyQ1HlNCWbYeen7IGLvc-3E-TDLJrTpoAyAsaJPnpE-Vb3Hew?purpose=inline)
-
 [cloud.google.com](https://cloud.google.com/blog/products/networking/dns-based-traffic-routing-for-global-application-deployment?utm_source=chatgpt.com)
 
 GeoDNS định tuyến người dùng đến server hoặc data center phù hợp dựa trên vị trí địa lý.
@@ -105,8 +103,6 @@ Ví dụ:
 - Cần xử lý consistency giữa các regions.
 
 ### **B. Caching**
-
-[The Good and the Bad of Redis In-Memory Database](https://images.openai.com/static-rsc-4/AVotunPY5X3uZX0cXc1iGwvsZIOQ_B9jsMTLqjfy9KPOscw3rZcoV-IVpeDLmSnzCMbvwrctVK5wQDG7DRKnjOOMPOGNp8eBSgduWXa7GC_K5TqJMDsboJ_1Yq1zQ-o6PRHKJdnrw0X2j4sEv8fT-Ont5ftCufT5W3foJLoo8hc?purpose=inline)
 
 [altexsoft.com](https://www.altexsoft.com/blog/redis-pros-and-cons/?utm_source=chatgpt.com)
 
@@ -139,10 +135,6 @@ Một số loại dữ liệu có thể cache:
 **Trade-off:** Cache giúp cải thiện latency nhưng tạo ra vấn đề cache invalidation và stale data.
 
 ### **C. Content Delivery Network (CDN)**
-
-[How to stop DDoS attacks? Protection & Prevention](https://images.openai.com/static-rsc-4/2OioOIQ1kriBGTNJ1YYM1pV0IvNrCwrDvQumq1DvEh1CHFJop4L6ttUV8LbdFDlZAiZgrlq5babk_EJ4tMhu37NPJKF9vqAYl0L9mo-M0Q5PHIMbNBBB_-RXW-NfxwkvM7jOCcbECuPl3fv1UxE_nHN1AMno8_QeVvuXg8km09U?purpose=inline)
-
-[wallarm.com](https://www.wallarm.com/what/how-to-stop-ddos-attacks-with-a-small-budget?utm_source=chatgpt.com)
 
 CDN phân phối static content thông qua các edge servers gần người dùng.
 
@@ -215,9 +207,6 @@ flowchart TB
 ```
 
 ![Minh họa load balancer phân phối traffic](/images/system-design/part1/load-balancer.jpeg)
-
-
-[Load Balancing 101: How Traffic Gets Distributed](https://images.openai.com/static-rsc-4/2sKwqmii7iRsuoDIy3kgc3YwMUevamLLG5gqu3jGxcCQqu4yBn_sjr9UyL1P5_yvRaefLBeAxb6Yc7Z4LZNakb1mPmtjHj0CUWNDfwz_Uamz6UYf3oQfylj-Wo8vR9D1yBuTHPmhv6HcWg-6AUJrw7cVo6R_jL_GxlWlXew0dc8?purpose=inline)
 
 [systemdr.systemdrd.com](https://systemdr.systemdrd.com/p/load-balancing-101-how-traffic-gets?utm_source=chatgpt.com)
 
@@ -511,8 +500,6 @@ Nên xác định rõ service nào sở hữu dữ liệu nào.
 
 ![Sơ đồ kiến trúc logging, monitoring và alerting](/images/system-design/part1/logging-monitoring-alerting.png)
 
-[📘 Day 29 — Observability Platform Architecture | by Vinoth Subbiah | Medium](https://images.openai.com/static-rsc-4/VE086ApKzdhUe-OV0PhrOpRteGHRGSa58fsF0x97x7dzhLDLyrSCCEGxTH_XPALNL6vvX8CnmzF6rbHjMjuFYiObQGhdbifp9JqMYIOSrENRDjWIRhzVgnlCesXRtNK1UhIkCdPpuIy_xcpZ2pWoELqqRcIScytV05rwC4ehI4o?purpose=inline)
-
 [medium.com](https://medium.com/%40vinoji2005/day-29-observability-platform-architecture-4e434affd962?utm_source=chatgpt.com)
 
 Ba khái niệm quan trọng:
@@ -698,8 +685,6 @@ Hai chỉ số này giúp đánh giá reliability của hệ thống.
 
 ![Sơ đồ khái quát về fault tolerance](/images/system-design/part1/fault-tolerance.jpeg)
 
-[Complete Guide to Microservices Design Patterns in 2026.](https://images.openai.com/static-rsc-4/AAh-LDoqSrwiVA2ThvfbZQwieUJU-GcMGNDgDmhMcrdgh4cvFxUA-iX_dNeHyuzHtXE2TVP5qVgLw9ElOdAlItgwUa0VROvNzDQ0TbgTr9l4ThWzfsO1cSh5DP_RDbAy1FsrPXyGGlKYK1k78TipKmmQO0XnV8FHSMXZPAuAZB4?purpose=inline)
-
 [code-b.dev](https://code-b.dev/blog/microservices-design-pattern?utm_source=chatgpt.com)
 
 Fault tolerance là khả năng tiếp tục hoạt động khi một số components bị lỗi, đồng thời ngăn ngừa những thiệt hại lâu dài như data loss.
@@ -727,8 +712,6 @@ Một e-commerce platform bị lỗi recommendation service.
 Ngăn hệ thống liên tục gửi requests đến một service đang gặp vấn đề.
 
 ![Sơ đồ các trạng thái của circuit breaker](/images/system-design/part1/circuit-breaker.png)
-
-[Designing for Failure: Mastering Timeouts, Retries, and Circuit Breakers](https://images.openai.com/static-rsc-4/4JKxNG1nRJ3-6-VtME-4yTyXF5C0fDEdYXnLY40P8ZRsFri0NcqKxLvmz8akOruGivVYu6H9tT8mqSWA6xpPx0-FHNX0MnBwiYaF-bkfeoRA4W7gCmcdNEWBd7TVVY3VWg_2mOf1XvB1veb1Ov79-9odGrdWwb6njkO5ni0Hauc?purpose=inline)
 
 [systemdr.systemdrd.com](https://systemdr.systemdrd.com/p/designing-for-failure-mastering-timeouts?utm_source=chatgpt.com)
 
@@ -799,8 +782,6 @@ Bạn highlight sự khác nhau giữa:
 - Durable event-stream/message broker approach: Có khả năng giữ lại failed messages tốt hơn.
 
 **D. Bulkhead Pattern**
-
-[Making REST Microservices Resilient: Bulkhead, Retry & Circuit Breaker in Practice - DEV Community](https://images.openai.com/static-rsc-4/1C6eNZniFIZo0sRqVHtfuKcF1ThEE_uTssgeDJNxJjl4wDKamnebL-yT4rRGnG440cbxMBYlA9sudvI4ZE6FledescpKSYCStpISEwQMvHCgcKFjp-7gI_wpyGlR0ZlkgpKjiawE0RhG3bxt1eVl9fQYpQgkl1q36vo8KVqTrsA?purpose=inline)
 
 [dev.to](https://dev.to/athulmr/making-rest-microservices-resilient-bulkhead-retry-circuit-breaker-in-practice-1mpl?utm_source=chatgpt.com)
 
@@ -1033,8 +1014,6 @@ Mục tiêu:
 
 ![Sơ đồ single-leader replication](/images/system-design/part1/single-leader-replication.png)
 
-[A Guide to Database Replication: Key Concepts and Strategies](https://images.openai.com/static-rsc-4/Iux5YjPMpf_mRSqhpQhMBQmSFLfdSg3m3iQ8I_NujvgCCLJMiqA7iG4_lpx_MT-Qy0qBd7JnKtq6QNaLcuTu4KWRWLmDh_3KHH0R0Qf7dTkhd4iZgIz8VvM3TPq52GelsDybQw76z6Y7X_bsHGe3CNQIq4KybnUFtBUXKNsBIoI?purpose=inline)
-
 [blog.bytebytego.com](https://blog.bytebytego.com/p/a-guide-to-database-replication-key?utm_source=chatgpt.com)
 
 Một leader xử lý writes, sau đó replicate changes đến followers.
@@ -1063,8 +1042,6 @@ Nhược điểm:
 
 ![Sơ đồ multi-leader replication](/images/system-design/part1/multi-leader-replication.png)
 
-[A Guide to Database Replication: Key Concepts and Strategies](https://images.openai.com/static-rsc-4/FFtqLae6cu37TvzXZRuYCvjRil-GfSxtBfKSl-JxsR-AQ8a4aQGj1nybDvZCcTgGHOa6rJQ7a8cIc2cO5fNdSLlGIrTGSx1m7LqCr7T75MugiwBk6MYQ3FqDC_rEtty_5xkHQi4cmT8kubC5UhHobApDiQh2F_8_gxP9i-I1wdE?purpose=inline)
-
 [blog.bytebytego.com](https://blog.bytebytego.com/p/a-guide-to-database-replication-key?utm_source=chatgpt.com)
 
 Nhiều leaders có thể nhận writes và replicate dữ liệu cho nhau.
@@ -1083,8 +1060,6 @@ Nhược điểm:
 ### **C. Leaderless replication**
 
 ![Sơ đồ leaderless replication giữa các replicas](/images/system-design/part1/leaderless-replication.png)
-
-[The Complete Replication Guide for System Design Interviews \[2026 Edition\]](https://images.openai.com/static-rsc-4/EtLKXtOIZU8t8iQ7qt6iVCIaAgDvpaiwPyUdOC26J55HinuUdN8J3-uZbYgxlzhgejwkVi1tnnrL1xH0GA0Qlv9C7FimkdmLb98Ex-Zke74REAMnG_zqoWmqlo_UTOQHvPzqSDOzbWtNTpCmVlmw_iXk9xkJY0Ltc5NYhZWgacI?purpose=inline)
 
 [designgurus.substack.com](https://designgurus.substack.com/p/the-complete-replication-guide-for?utm_source=chatgpt.com)
 
@@ -1127,8 +1102,6 @@ flowchart TB
 
 
 Sharding là chia một dataset thành nhiều partitions, mỗi partition được lưu trên một database node hoặc shard.
-
-[System Design Concepts - by Neo Kim](https://images.openai.com/static-rsc-4/3peDnVXflmYwLJW4QUeMohYT8j8M5VUgJcciII3-UhB6zYVKxvQ9HvOyeSFliflukqU1pTQcNolw_WtWLkB5F25RBVO_MiyjKwhfJnex7w4s9slygb-f2YehIBg14sK7xiCuPO3uvQcMTronZD_LqIXF5KRDX-A7v8967t1CfhM?purpose=inline)
 
 [newsletter.systemdesign.one](https://newsletter.systemdesign.one/p/system-design-concepts?utm_source=chatgpt.com)
 
@@ -1220,8 +1193,6 @@ Cần phân biệt:
 - Offset: Vị trí của message trong partition.
 
 ### **Kafka vs RabbitMQ**
-
-[Medium](https://images.openai.com/static-rsc-4/3VkdtFaGqIDrmLwfIvcruApjJ_7VK6XqVhBMEGdStgUNVmDDVO4pHqB0PBKYvhrOTeim-0O9HiN_P9lgYQykw_CfpU181G-ZdREtzg-zPvf0lCjyZxSAovp-ZxQF7PAtxZ85EV7BqiBq5HpcH_PiXsiAGHayAb9aoSYI4fJxILc?purpose=inline)
 
 [medium.com](https://medium.com/%40putinboonpetch/building-a-real-time-clickstream-pipeline-with-kafka-and-spark-structured-streaming-e0ed977d0203?utm_source=chatgpt.com)
 
@@ -1323,9 +1294,6 @@ sequenceDiagram
     end
 ```
 
-
-
-[Ashish Pratap Singh (@ashishps_1) on X](https://images.openai.com/static-rsc-4/CapYs7Ja2f0uAsmmKAe-FjQFkVsoBJcM4sq9pPDP3dFXeWNkk7I5ihp-xftsL93rsgjf2rR5FPtYnUGoKYEr1DeJGod2QG-X6hKZXmi0Bp8hD5jjzIZS0456J279xNzMBRuj_8B25Zh424U7_ZczQnK8ex-8uEN1FsjPXGf3RYI?purpose=inline)
 
 [x.com](https://x.com/ashishps_1/status/1886633417921425440?utm_source=chatgpt.com)
 
@@ -1483,8 +1451,6 @@ EDA là architectural pattern trong đó các components giao tiếp thông qua 
 
 ![Sơ đồ OrderCreated event được nhiều services xử lý](/images/system-design/part1/event-driven-architecture.png)
 
-[50 System Design Patterns Every Engineer Should Know in 90 Minutes \[2026 Edition\]](https://images.openai.com/static-rsc-4/pdePHCk2LEzS09TwaQ7UBkAzv3DZmVuBP4I4zdNp3c-tLtaqdkqV8jyWve6i1cXC39bgz8T4btAklKOuqIaRoQrIcfOUgLcT43weZrjfiPS8xRL65RqeUnXFy4KApKRRWJIAWqL7kWYfsHt1zdSFbVs9HZ5_yNxgCibKo4UPfVw?purpose=inline)
-
 [designgurus.substack.com](https://designgurus.substack.com/p/50-system-design-patterns-every-engineer?utm_source=chatgpt.com)
 
 Ví dụ:
@@ -1530,8 +1496,6 @@ Event sourcing lưu các state-changing events làm nguồn dữ liệu chính.
 Thay vì chỉ lưu trạng thái hiện tại, hệ thống lưu lại toàn bộ sequence events để có thể reconstruct state.
 
 ![Sơ đồ event history dùng để tái dựng trạng thái hiện tại](/images/system-design/part1/event-sourcing.png)
-
-[Event Sourcing Explained with code examples in Java | by Code Wiz | Javarevisited | Medium](https://images.openai.com/static-rsc-4/m1VnCQR0wqYOAaftPc-pmXCuMAz0UhHEEwuI3h24aGBtQS3RsvZIWXtsQCWgXBMP9tdmgl_YbSyW2MpEATdipEYUa3P5L82ZNoUYKWK8nIhR40zPaRu9ui6jjohIIJXM9H_TdOTveUbUC4HIS3RrtttF1cluSHjGdbOCzcvlvoQ?purpose=inline)
 
 [medium.com](https://medium.com/javarevisited/event-sourcing-explained-with-code-examples-in-java-da4a8d035c92?utm_source=chatgpt.com)
 
@@ -1584,8 +1548,6 @@ Current state được tính từ event history:
 CDC là kỹ thuật theo dõi các thay đổi dữ liệu trong database và publish chúng thành events.
 
 ![Sơ đồ CDC đưa thay đổi từ database qua Kafka đến các services](/images/system-design/part1/change-data-capture.png)
-
-[How Change Data Capture Powers Modern Apps](https://images.openai.com/static-rsc-4/PG_TsSRwCwh0gys_Vd0RGn8ebd3W1VrUIuYgkV5xRb214JHq9knEWry9uOM48fulQ9qBbbxRwJ5D3fExYYJ1nvOCM4b6FLuFnmwh2JoGxQwWza1G7omR6CFlWJYPrwLPMvNctZrzFsHyYWIxzMATW3dN8Pmdb_IcZhjtZTIG82Y?purpose=inline)
 
 [blog.bemi.io](https://blog.bemi.io/cdc/?utm_source=chatgpt.com)
 
@@ -1654,8 +1616,6 @@ flowchart LR
 ```
 
 ![Sơ đồ các bước saga và nhánh compensation](/images/system-design/part1/saga-overview.png)
-
-[Saga Pattern Is a Lie — Here’s What Really Happens in Production | by Build Break Learn | Medium](https://images.openai.com/static-rsc-4/i7cHouJASXNx6P_D-nbkM8mHynXfolAld7K_VwBPJtFAi17e3Rd2YhEbCHeOoFDlK7OXhvLmKGjq2gil3Wp5KlhjbrC2BAoPoSDe7-_HkWbpCtHUCh16qyxP6OZgZhit_Do3Rh1R9H4bvb730LqaZAo_OBlwimuvdJ7qllzwaXg?purpose=inline)
 
 [medium.com](https://medium.com/%40poojarana20072001/saga-pattern-is-a-lie-heres-what-really-happens-in-production-7d0e300a50d0?utm_source=chatgpt.com)
 
@@ -1731,8 +1691,6 @@ Nhược điểm:
 Có một orchestrator quản lý toàn bộ workflow.
 
 ![Sơ đồ saga orchestration có một orchestrator trung tâm](/images/system-design/part1/saga-orchestration.png)
-
-[Saga Pattern Demystified: Orchestration vs Choreography](https://images.openai.com/static-rsc-4/364w4JfUf28xyJZL2EHPgEOWiR6SioArUZ3cYdOuQdH8XqA8SRFcIgoik4ljyxEzeIJ2OSkWgT7l1bE8p7764zFdwF8Gw7aKt8uzWAigmrAybsWapeQuSkhcWuywTpZ0hAZIdMXuCrzM2ZmTApd_VhXFf4xQ_ZbWGawBGa8Amlc?purpose=inline)
 
 [blog.bytebytego.com](https://blog.bytebytego.com/p/saga-pattern-demystified-orchestration?utm_source=chatgpt.com)
 
@@ -1832,8 +1790,6 @@ Tuy nhiên, cần phân biệt:
 - Authorization vẫn cần được thực thi phù hợp với resource và business context.
 
 ## **6.2. Service Mesh / Sidecar Pattern**
-
-[🕸️From Sidecars to Service Meshes: How Modern Systems Achieve Reliability and Observability | by Mahmoud Sallam | Medium](https://images.openai.com/static-rsc-4/ZAbnFUzXm8HP7QqQbDnnDIsLC-UojW_kBlCtfgAE72ZQRfhAV4yw4QxwsV-9WtCXUKcFF_rKtsao4Hizn8IRsgWKs0dSz9VAqJ2k8grr8YaMjsrskJKrCskUvDESgwFWdk5zXl9YWoXc3DTWaPmK70aYjerukEXgQh986CGJw04?purpose=inline)
 
 [medium.com](https://medium.com/%40mahmoudsallam2111/%EF%B8%8Ffrom-sidecars-to-service-meshes-how-modern-systems-achieve-reliability-and-observability-d19dd3f5f795?utm_source=chatgpt.com)
 
@@ -1952,8 +1908,6 @@ Database / Cache / Other Services
 ```
 
 ### **BFF – Backend for Frontend**
-
-[How to use GraphQL to build backend-for-frontends (BFFs) | Hygraph](https://images.openai.com/static-rsc-4/Sb22S-e26e4-K-THLfueIltkaEi5qJKndv3yd4rjGRT69K9ghB466dcQCVHgZ0gFnkpxh2VAupjMJnorVDCdG3J1m1PM1BdxteZDnpzzDBAoz0SCzP6alCB4iD0jBYltmfy_b6Vj2jFUEymWbbLdJ0mOIYrvCiJEnqJB1D_iG-M?purpose=inline)
 
 [hygraph.com](https://hygraph.com/blog/graphql-backend-for-frontend?utm_source=chatgpt.com)
 
@@ -2174,8 +2128,6 @@ Nhược điểm:
 ### **D. WebSocket**
 
 WebSocket tạo một persistent, bidirectional connection giữa client và server.
-
-[WebSocket | CS Notes](https://images.openai.com/static-rsc-4/1bkQteL_IRwcts2qhR-6d42hFD5yZSr-FBYuvn_Vspc57DtM_1zG6iaFeOTzOF58RIdhx4k6uuKf3ZGmSh03NpUvydpGPj0Ij11t9ONQQuwz8KuSOFnGHuCypPCccdgA-ICR3t-9TBxcWNMmLWAvXkml0hkeO-kkJ9DV-f_203E?purpose=inline)
 
 [glennhenry.github.io](https://glennhenry.github.io/cs-notes/backend-system/websocket/?utm_source=chatgpt.com)
 
