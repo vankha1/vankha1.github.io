@@ -86,6 +86,8 @@ Khi lượng traffic tăng, chúng ta dần bổ sung các thành phần.
 
 GeoDNS định tuyến người dùng đến server hoặc data center phù hợp dựa trên vị trí địa lý.
 
+![Sơ đồ GeoDNS định tuyến người dùng đến region gần nhất](/images/system-design/part1/geodns.png)
+
 Ví dụ:
 
 - User ở Việt Nam → Singapore data center.
@@ -109,6 +111,8 @@ Ví dụ:
 [altexsoft.com](https://www.altexsoft.com/blog/redis-pros-and-cons/?utm_source=chatgpt.com)
 
 Caching lưu dữ liệu thường xuyên được truy cập ở một tầng storage nhanh hơn để giảm số lượng requests đến database hoặc backend.
+
+![Sơ đồ caching giữa backend và database](/images/system-design/part1/caching.png)
 
 Ví dụ:
 
@@ -141,6 +145,8 @@ Một số loại dữ liệu có thể cache:
 [wallarm.com](https://www.wallarm.com/what/how-to-stop-ddos-attacks-with-a-small-budget?utm_source=chatgpt.com)
 
 CDN phân phối static content thông qua các edge servers gần người dùng.
+
+![Sơ đồ phân phối nội dung qua CDN](/images/system-design/part1/cdn.png)
 
 Ví dụ:
 
@@ -208,6 +214,7 @@ flowchart TB
     D --> DB
 ```
 
+![Minh họa load balancer phân phối traffic](/images/system-design/part1/load-balancer.jpeg)
 
 
 [Load Balancing 101: How Traffic Gets Distributed](https://images.openai.com/static-rsc-4/2sKwqmii7iRsuoDIy3kgc3YwMUevamLLG5gqu3jGxcCQqu4yBn_sjr9UyL1P5_yvRaefLBeAxb6Yc7Z4LZNakb1mPmtjHj0CUWNDfwz_Uamz6UYf3oQfylj-Wo8vR9D1yBuTHPmhv6HcWg-6AUJrw7cVo6R_jL_GxlWlXew0dc8?purpose=inline)
@@ -264,6 +271,8 @@ Nếu thiết kế được, nên cân nhắc external/shared session storage ho
 ### **Reverse Proxy**
 
 Reverse proxy đứng giữa client và backend servers.
+
+![Sơ đồ reverse proxy đứng giữa client và backend](/images/system-design/part1/reverse-proxy.png)
 
 Các chức năng chính:
 
@@ -500,6 +509,8 @@ Nên xác định rõ service nào sở hữu dữ liệu nào.
 
 ## **2.5. Logging, Monitoring and Alerting**
 
+![Sơ đồ kiến trúc logging, monitoring và alerting](/images/system-design/part1/logging-monitoring-alerting.png)
+
 [📘 Day 29 — Observability Platform Architecture | by Vinoth Subbiah | Medium](https://images.openai.com/static-rsc-4/VE086ApKzdhUe-OV0PhrOpRteGHRGSa58fsF0x97x7dzhLDLyrSCCEGxTH_XPALNL6vvX8CnmzF6rbHjMjuFYiObQGhdbifp9JqMYIOSrENRDjWIRhzVgnlCesXRtNK1UhIkCdPpuIy_xcpZ2pWoELqqRcIScytV05rwC4ehI4o?purpose=inline)
 
 [medium.com](https://medium.com/%40vinoji2005/day-29-observability-platform-architecture-4e434affd962?utm_source=chatgpt.com)
@@ -685,6 +696,8 @@ Hai chỉ số này giúp đánh giá reliability của hệ thống.
 
 ## **3.4. Fault tolerance**
 
+![Sơ đồ khái quát về fault tolerance](/images/system-design/part1/fault-tolerance.jpeg)
+
 [Complete Guide to Microservices Design Patterns in 2026.](https://images.openai.com/static-rsc-4/AAh-LDoqSrwiVA2ThvfbZQwieUJU-GcMGNDgDmhMcrdgh4cvFxUA-iX_dNeHyuzHtXE2TVP5qVgLw9ElOdAlItgwUa0VROvNzDQ0TbgTr9l4ThWzfsO1cSh5DP_RDbAy1FsrPXyGGlKYK1k78TipKmmQO0XnV8FHSMXZPAuAZB4?purpose=inline)
 
 [code-b.dev](https://code-b.dev/blog/microservices-design-pattern?utm_source=chatgpt.com)
@@ -707,9 +720,13 @@ Một e-commerce platform bị lỗi recommendation service.
 
 ### **Các patterns quan trọng**
 
+![Sơ đồ retry, dead-letter queue và các bước xử lý lỗi](/images/system-design/part1/retry-dlq.jpeg)
+
 **A. Circuit Breaker**
 
 Ngăn hệ thống liên tục gửi requests đến một service đang gặp vấn đề.
+
+![Sơ đồ các trạng thái của circuit breaker](/images/system-design/part1/circuit-breaker.png)
 
 [Designing for Failure: Mastering Timeouts, Retries, and Circuit Breakers](https://images.openai.com/static-rsc-4/4JKxNG1nRJ3-6-VtME-4yTyXF5C0fDEdYXnLY40P8ZRsFri0NcqKxLvmz8akOruGivVYu6H9tT8mqSWA6xpPx0-FHNX0MnBwiYaF-bkfeoRA4W7gCmcdNEWBd7TVVY3VWg_2mOf1XvB1veb1Ov79-9odGrdWwb6njkO5ni0Hauc?purpose=inline)
 
@@ -788,6 +805,8 @@ Bạn highlight sự khác nhau giữa:
 [dev.to](https://dev.to/athulmr/making-rest-microservices-resilient-bulkhead-retry-circuit-breaker-in-practice-1mpl?utm_source=chatgpt.com)
 
 Chia resources thành các isolated pools để failure ở một pool không ảnh hưởng toàn bộ system.
+
+![Sơ đồ cô lập resources bằng bulkhead pools](/images/system-design/part1/bulkhead.png)
 
 Ví dụ:
 
@@ -1001,6 +1020,8 @@ flowchart TB
 
 Replication là tạo nhiều copies của dữ liệu và lưu chúng trên các nodes khác nhau.
 
+![Sơ đồ replication từ leader đến các followers](/images/system-design/part1/database-replication.png)
+
 Mục tiêu:
 
 - Availability.
@@ -1009,6 +1030,8 @@ Mục tiêu:
 - Geographic distribution.
 
 ### **A. Single-leader replication**
+
+![Sơ đồ single-leader replication](/images/system-design/part1/single-leader-replication.png)
 
 [A Guide to Database Replication: Key Concepts and Strategies](https://images.openai.com/static-rsc-4/Iux5YjPMpf_mRSqhpQhMBQmSFLfdSg3m3iQ8I_NujvgCCLJMiqA7iG4_lpx_MT-Qy0qBd7JnKtq6QNaLcuTu4KWRWLmDh_3KHH0R0Qf7dTkhd4iZgIz8VvM3TPq52GelsDybQw76z6Y7X_bsHGe3CNQIq4KybnUFtBUXKNsBIoI?purpose=inline)
 
@@ -1038,6 +1061,8 @@ Nhược điểm:
 
 ### **B. Multi-leader replication**
 
+![Sơ đồ multi-leader replication](/images/system-design/part1/multi-leader-replication.png)
+
 [A Guide to Database Replication: Key Concepts and Strategies](https://images.openai.com/static-rsc-4/FFtqLae6cu37TvzXZRuYCvjRil-GfSxtBfKSl-JxsR-AQ8a4aQGj1nybDvZCcTgGHOa6rJQ7a8cIc2cO5fNdSLlGIrTGSx1m7LqCr7T75MugiwBk6MYQ3FqDC_rEtty_5xkHQi4cmT8kubC5UhHobApDiQh2F_8_gxP9i-I1wdE?purpose=inline)
 
 [blog.bytebytego.com](https://blog.bytebytego.com/p/a-guide-to-database-replication-key?utm_source=chatgpt.com)
@@ -1056,6 +1081,8 @@ Nhược điểm:
 - Khó đảm bảo consistency.
 
 ### **C. Leaderless replication**
+
+![Sơ đồ leaderless replication giữa các replicas](/images/system-design/part1/leaderless-replication.png)
 
 [The Complete Replication Guide for System Design Interviews \[2026 Edition\]](https://images.openai.com/static-rsc-4/EtLKXtOIZU8t8iQ7qt6iVCIaAgDvpaiwPyUdOC26J55HinuUdN8J3-uZbYgxlzhgejwkVi1tnnrL1xH0GA0Qlv9C7FimkdmLb98Ex-Zke74REAMnG_zqoWmqlo_UTOQHvPzqSDOzbWtNTpCmVlmw_iXk9xkJY0Ltc5NYhZWgacI?purpose=inline)
 
@@ -1096,6 +1123,7 @@ flowchart TB
     R --> S3[(Shard 3<br/>Users Q–Z)]
 ```
 
+![Sơ đồ phân phối dữ liệu qua nhiều shards](/images/system-design/part1/sharding.png)
 
 
 Sharding là chia một dataset thành nhiều partitions, mỗi partition được lưu trên một database node hoặc shard.
@@ -1119,6 +1147,8 @@ Mục tiêu chính:
 - Tránh một database node trở thành bottleneck.
 
 ### **Partition key**
+
+![Minh họa cách partition key ánh xạ dữ liệu đến shard](/images/system-design/part1/sharding-partitioning.png)
 
 Partition key quyết định dữ liệu được lưu trên shard nào.
 
@@ -1219,6 +1249,10 @@ Một số lưu ý:
 
 Đừng hiểu Kafka chỉ là một queue thông thường. Kafka phù hợp khi cần durable event log, replay và streaming.
 
+![Sơ đồ producer, topic và consumer trong Kafka](/images/system-design/part1/kafka-overview.png)
+
+![Sơ đồ topic Kafka được chia thành partitions](/images/system-design/part1/kafka-topic-partitions.png)
+
 ### **Lambda architecture**
 
 Kết hợp hai processing paths:
@@ -1298,6 +1332,8 @@ sequenceDiagram
 ### **Read strategies**
 
 **A. Cache-aside**
+
+![Sơ đồ cache-aside khi cache hit và cache miss](/images/system-design/part1/cache-aside.jpeg)
 
 ```plaintext
 Application
@@ -1445,6 +1481,8 @@ Highly important
 
 EDA là architectural pattern trong đó các components giao tiếp thông qua events.
 
+![Sơ đồ OrderCreated event được nhiều services xử lý](/images/system-design/part1/event-driven-architecture.png)
+
 [50 System Design Patterns Every Engineer Should Know in 90 Minutes \[2026 Edition\]](https://images.openai.com/static-rsc-4/pdePHCk2LEzS09TwaQ7UBkAzv3DZmVuBP4I4zdNp3c-tLtaqdkqV8jyWve6i1cXC39bgz8T4btAklKOuqIaRoQrIcfOUgLcT43weZrjfiPS8xRL65RqeUnXFy4KApKRRWJIAWqL7kWYfsHt1zdSFbVs9HZ5_yNxgCibKo4UPfVw?purpose=inline)
 
 [designgurus.substack.com](https://designgurus.substack.com/p/50-system-design-patterns-every-engineer?utm_source=chatgpt.com)
@@ -1490,6 +1528,8 @@ Bạn highlight rất nhiều phần này.
 Event sourcing lưu các state-changing events làm nguồn dữ liệu chính.
 
 Thay vì chỉ lưu trạng thái hiện tại, hệ thống lưu lại toàn bộ sequence events để có thể reconstruct state.
+
+![Sơ đồ event history dùng để tái dựng trạng thái hiện tại](/images/system-design/part1/event-sourcing.png)
 
 [Event Sourcing Explained with code examples in Java | by Code Wiz | Javarevisited | Medium](https://images.openai.com/static-rsc-4/m1VnCQR0wqYOAaftPc-pmXCuMAz0UhHEEwuI3h24aGBtQS3RsvZIWXtsQCWgXBMP9tdmgl_YbSyW2MpEATdipEYUa3P5L82ZNoUYKWK8nIhR40zPaRu9ui6jjohIIJXM9H_TdOTveUbUC4HIS3RrtttF1cluSHjGdbOCzcvlvoQ?purpose=inline)
 
@@ -1542,6 +1582,8 @@ Current state được tính từ event history:
 ## **5.3. Change Data Capture (CDC)**
 
 CDC là kỹ thuật theo dõi các thay đổi dữ liệu trong database và publish chúng thành events.
+
+![Sơ đồ CDC đưa thay đổi từ database qua Kafka đến các services](/images/system-design/part1/change-data-capture.png)
 
 [How Change Data Capture Powers Modern Apps](https://images.openai.com/static-rsc-4/PG_TsSRwCwh0gys_Vd0RGn8ebd3W1VrUIuYgkV5xRb214JHq9knEWry9uOM48fulQ9qBbbxRwJ5D3fExYYJ1nvOCM4b6FLuFnmwh2JoGxQwWza1G7omR6CFlWJYPrwLPMvNctZrzFsHyYWIxzMATW3dN8Pmdb_IcZhjtZTIG82Y?purpose=inline)
 
@@ -1611,7 +1653,7 @@ flowchart LR
     X1 --> X2[Cancel Order]
 ```
 
-
+![Sơ đồ các bước saga và nhánh compensation](/images/system-design/part1/saga-overview.png)
 
 [Saga Pattern Is a Lie — Here’s What Really Happens in Production | by Build Break Learn | Medium](https://images.openai.com/static-rsc-4/i7cHouJASXNx6P_D-nbkM8mHynXfolAld7K_VwBPJtFAi17e3Rd2YhEbCHeOoFDlK7OXhvLmKGjq2gil3Wp5KlhjbrC2BAoPoSDe7-_HkWbpCtHUCh16qyxP6OZgZhit_Do3Rh1R9H4bvb730LqaZAo_OBlwimuvdJ7qllzwaXg?purpose=inline)
 
@@ -1620,6 +1662,8 @@ flowchart LR
 Saga là một chuỗi local transactions giữa nhiều services.
 
 Nếu một transaction thất bại, các compensating transactions được thực hiện để đảo ngược hoặc bù đắp các bước đã thành công.
+
+![Minh họa saga compensation khi một bước xử lý thất bại](/images/system-design/part1/saga-compensation.png)
 
 Ví dụ: Booking system.
 
@@ -1649,6 +1693,8 @@ Cancel Booking
 Không có một orchestrator trung tâm.
 
 Mỗi service lắng nghe events và tự quyết định bước tiếp theo.
+
+![Sơ đồ các services điều phối saga thông qua events](/images/system-design/part1/saga-choreography.png)
 
 ```plaintext
 Order Service
@@ -1683,6 +1729,8 @@ Nhược điểm:
 ### **B. Orchestration Saga**
 
 Có một orchestrator quản lý toàn bộ workflow.
+
+![Sơ đồ saga orchestration có một orchestrator trung tâm](/images/system-design/part1/saga-orchestration.png)
 
 [Saga Pattern Demystified: Orchestration vs Choreography](https://images.openai.com/static-rsc-4/364w4JfUf28xyJZL2EHPgEOWiR6SioArUZ3cYdOuQdH8XqA8SRFcIgoik4ljyxEzeIJ2OSkWgT7l1bE8p7764zFdwF8Gw7aKt8uzWAigmrAybsWapeQuSkhcWuywTpZ0hAZIdMXuCrzM2ZmTApd_VhXFf4xQ_ZbWGawBGa8Amlc?purpose=inline)
 
@@ -1790,6 +1838,8 @@ Tuy nhiên, cần phân biệt:
 [medium.com](https://medium.com/%40mahmoudsallam2111/%EF%B8%8Ffrom-sidecars-to-service-meshes-how-modern-systems-achieve-reliability-and-observability-d19dd3f5f795?utm_source=chatgpt.com)
 
 Service mesh quản lý communication giữa các services.
+
+![Sơ đồ sidecar proxy kết nối các services trong service mesh](/images/system-design/part1/service-mesh-sidecar.png)
 
 Sidecar pattern triển khai một proxy bên cạnh mỗi service instance.
 

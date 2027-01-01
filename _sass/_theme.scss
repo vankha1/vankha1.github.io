@@ -40,7 +40,7 @@ a { color: var(--accent); &:hover { color: #8ecae6; } }
 .entry h1 { color: var(--h1); }
 .entry h2, .entry h3 { color: var(--h2); }
 .entry strong { color: var(--strong); }
-.entry img { border-radius: 8px; cursor: zoom-in; }
+.entry img { max-width: 100%; height: auto; border-radius: 8px; cursor: zoom-in; }
 
 // ---------- Header ----------
 .site-header {
