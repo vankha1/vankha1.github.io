@@ -4,20 +4,6 @@ title: System Design Fundamentals – Part 1
 categories: [system-design]
 ---
 
-Được. Mình sẽ tổng hợp **Part 1 – Acing the System Design Interview (Zhiyong Tan)** thành một bộ study notes để bạn có thể sử dụng lâu dài khi ôn System Design và chuẩn bị phỏng vấn Backend Engineer.
-
-Mình muốn giữ đúng tinh thần của tác giả, đồng thời ưu tiên những kiến thức có thể áp dụng vào thực tế thiết kế hệ thống.
-
-**Cách mình sẽ tổ chức notes:**
-
-1. **Core concepts:** Những kiến thức và nguyên lý quan trọng của từng chapter.
-2. **Your highlights:** Những đoạn bạn đã highlight trong sách, được ưu tiên đưa vào notes và giải thích thêm.
-3. **Trade-offs:** Vì sao chọn giải pháp A thay vì B, ưu và nhược điểm.
-4. **Practical examples:** Ví dụ thực tế để dễ hình dung, đặc biệt với Java/Spring Boot, Microservices, Kafka, Redis và Database.
-5. **Interview takeaways:** Những điều cần nhớ và cách trình bày khi được hỏi trong System Design Interview.
-
-Phạm vi Part 1 gồm 6 chapters:
-
 | Chapter | Nội dung                                    |
 | ------- | ------------------------------------------- |
 | 1       | A walkthrough of system design concepts     |
